@@ -651,3 +651,6 @@ button.mliwl-caps-link:hover { text-decoration: underline; text-underline-offset
 }
 .mliwl-coming-next p a { color: inherit; text-underline-offset: 3px; }
 .mliwl-coming-next p a:hover { color: var(--color-bg-hero); }
+img.mliwl-person-photo { display: block; object-fit: cover; }
+.mliwl-bio-text { display: flex; flex-direction: column; gap: var(--space-12); }
+.mliwl-bio-text p { margin: 0; }

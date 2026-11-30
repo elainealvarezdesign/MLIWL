@@ -303,6 +303,9 @@
 				opener = btn;
 				document.getElementById('bio-name').textContent = btn.getAttribute('data-bio-name');
 				document.getElementById('bio-role').textContent = btn.getAttribute('data-bio-role');
+				var text = document.getElementById('bio-text');
+				var src = document.querySelector('[data-bio-for="' + btn.getAttribute('data-bio-id') + '"]');
+				if (text) text.innerHTML = src ? src.innerHTML : '';
 				bio.showModal();
 			});
 		});
