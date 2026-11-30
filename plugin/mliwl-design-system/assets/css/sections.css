@@ -229,6 +229,18 @@
 .mliwl-playbook-card .desc { color: var(--color-text-secondary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .mliwl-playbook-card .meta { color: var(--color-text-secondary); }
 .mliwl-playbook-card .mliwl-actions { margin-top: auto; padding-top: var(--space-8); gap: var(--space-8); }
+/* Parent Guidance playbooks and Moments: video links inside each story card (For parents) */
+.mliwl-guidance-label { margin: var(--space-8) 0 0; color: var(--color-text-secondary); }
+.mliwl-guidance-list { list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-direction: column; }
+.mliwl-guidance-list li + li { border-top: 1px solid var(--color-border-default); }
+.mliwl-guidance-list a { display: flex; align-items: flex-start; gap: var(--space-12); min-height: 44px; padding: var(--space-8) 0; color: var(--color-text-primary); text-decoration: none; font-size: var(--font-size-body-sm); line-height: var(--line-height-body-sm); }
+.mliwl-guidance-list a:hover span { text-decoration: underline; }
+.mliwl-guidance-list svg { flex: none; width: 24px; height: 24px; padding: 6px; box-sizing: border-box; border-radius: var(--radius-full); background: var(--color-bg-muted); color: var(--color-text-brand); }
+.mliwl-guidance-list span { padding-top: 2px; }
+/* Video dialog (For parents) */
+.mliwl-video-dialog { width: min(960px, calc(100% - 32px)); }
+.mliwl-video-frame { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; background: var(--color-bg-inverse); }
+.mliwl-video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 /* Conversation starters */
 .mliwl-starter { display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-32); border-radius: var(--radius-xl); background: var(--color-bg-subtle); }
 .mliwl-starter > svg { width: 24px; height: 24px; }

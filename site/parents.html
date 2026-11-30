@@ -113,24 +113,24 @@
     <div class="mliwl-section-header">
       <p class="text-eyebrow mliwl-eyebrow">Two free tools for every story</p>
       <h2 id="tools-title" class="text-heading-h2">Moments and Playbooks</h2>
-      <p class="text-body-default mliwl-muted-text">Made with ParentGuidance.org therapists. [Confirm descriptions with the client.]</p>
+      <p class="text-body-default mliwl-muted-text">Free videos made with ParentGuidance.org therapists for every story.</p>
     </div>
     <ul class="mliwl-tool-grid">
       <li class="mliwl-tool-card">
         <span class="mliwl-icon-badge mliwl-icon-badge-gold" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
         <div class="mliwl-tool-body">
           <h3 class="text-heading-h3">Moments</h3>
-          <p class="text-body-default mliwl-muted-text">Short videos where a therapist shows how a real conversation about the story can go — what to say first and how to respond.</p>
-          <p class="text-caption mliwl-muted-text">Video · 2–4 min each</p>
-          <a class="mliwl-btn mliwl-btn-outline mliwl-btn-sm" href="#">Watch a Moment<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <p class="text-body-default mliwl-muted-text">Short messages for your teen, drawn from a moment in the story: “You are not broken.” “Talking can help.”</p>
+          <p class="text-caption mliwl-muted-text">Video · 3 to 5 per story</p>
+          <a class="mliwl-btn mliwl-btn-outline mliwl-btn-sm" href="#playbooks">Watch a Moment<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </li>
       <li class="mliwl-tool-card">
         <span class="mliwl-icon-badge mliwl-icon-badge-gold" aria-hidden="true"><svg><use href="#i-book"/></svg></span>
         <div class="mliwl-tool-body">
           <h3 class="text-heading-h3">Playbooks</h3>
-          <p class="text-body-default mliwl-muted-text">A printable guide for each story: key themes, questions to ask, warning signs to watch for, and where to get help.</p>
-          <p class="text-caption mliwl-muted-text">PDF · one per story</p>
+          <p class="text-body-default mliwl-muted-text">How-to videos for parents: how to validate your teen’s feelings, how to be there in a crisis, how to ask the one question that can help save lives.</p>
+          <p class="text-caption mliwl-muted-text">Video · 3 to 5 per story</p>
           <a class="mliwl-btn mliwl-btn-outline mliwl-btn-sm" href="#playbooks">Browse playbooks<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </li>
@@ -146,7 +146,7 @@
       <h2 id="playbooks-title" class="text-heading-h2">Pick the story you watched</h2>
     </div>
     <div class="site-stack-16">
-      <div class="mliwl-chip-group" role="group" aria-label="Filter playbooks by topic">
+      <div class="mliwl-chip-group" role="group" aria-label="Filter stories by topic">
         <button class="mliwl-chip" type="button" aria-pressed="true" data-topic="all">All topics</button>
         <button class="mliwl-chip" type="button" aria-pressed="false" data-topic="suicide">Suicide</button>
         <button class="mliwl-chip" type="button" aria-pressed="false" data-topic="bullying">Bullying</button>
@@ -156,7 +156,7 @@
         <button class="mliwl-chip" type="button" aria-pressed="false" data-topic="abuse">Abuse</button>
         <button class="mliwl-chip" type="button" aria-pressed="false" data-topic="body">Body image</button>
       </div>
-      <p class="text-body-small mliwl-muted-text" role="status" id="story-count" data-noun="playbook">Showing 8 playbooks</p>
+      <p class="text-body-small mliwl-muted-text" role="status" id="story-count" data-noun="story">Showing 8 stories</p>
     </div>
     <ul class="mliwl-card-grid mliwl-playbook-grid" id="playbook-grid"></ul>
   </div>
@@ -247,6 +247,15 @@
   </div>
 </section>
 
+
+<!-- Video dialog: plays a ParentGuidance playbook or Moment (Elementor: Popup with a Video widget). -->
+<dialog class="mliwl-dialog mliwl-video-dialog" id="video-dialog" aria-labelledby="video-title">
+  <div class="mliwl-dialog-head">
+    <div><h2 id="video-title" class="text-heading-h3"></h2><p id="video-sub" class="text-body-small mliwl-muted-text"></p></div>
+    <button class="mliwl-dialog-close" type="button" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="mliwl-video-frame" id="video-frame"></div>
+</dialog>
 </main>
 
 <!-- ========== Footer (Elementor: MLIWL Footer template) ========== -->

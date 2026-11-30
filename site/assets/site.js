@@ -71,10 +71,78 @@
 				'</div></div></article></li>';
 		}).join('');
 	}
+	// ---- Parent Guidance playbooks and Moments, by story (from the current ParentGuidance Playbooks page, Nov 2026).
+	// Playbooks: how-to videos for parents. Moments: short messages for teens. All YouTube videos by ParentGuidance.org. ----
+	var guidance = {
+		amie: { p: [['nGc5EaahBxc', 'How to support a loved one with their mental health struggles'], ['X2OqxxmjAgk', 'How to be vulnerable with your teen about your own struggles'], ['bKdc0XzjLBs', 'How to guide your teen through the guilt of reporting a suicide attempt'], ['5IC8VfzuTHw', 'How to recognize perfectionism in teens and help them redirect']],
+			m: [['IB7zcXnMdK8', 'You are not broken'], ['0vT-KAdNlls', 'Talking can help'], ['2ruAz_PZics', 'Being there helps'], ['qT3znipQGEI', 'You can face your negative voice']] },
+		kyle: { p: [['q0ZmOVmZ2J4', 'How to ask the one question that can help save lives'], ['xaflagV0sH8', 'How to be vulnerable with your teen'], ['fzBF9Hw49uo', 'How to provide unshakeable support'], ['jvwvbMvQxXg', 'How to navigate conversations that are emotionally heightened'], ['Sl-bOuUTi8E', 'How to validate your teen’s feelings']],
+			m: [['eNKEtw0Oj8E', 'This one question can help save lives'], ['PScLL7d1fII', 'Your struggles are valid'], ['mQ7Bc0-uhVk', 'It takes time to build new habits'], ['1CruWnRGhTU', 'There is support when you are ready'], ['L0hTZGEPEhI', 'Opening up can help']] },
+		dante: { p: [['S3EPGpVy8bw', 'How to encourage a growth mindset when your teen meets challenges'], ['QlqwnE31UVg', 'How to support a teen in their struggle to feel accepted'], ['WL9FNwKtXoc', 'How to create a safe space for a teen to share their struggles'], ['19LtEpM0EWw', 'How to show up for your teen and acknowledge your shortcomings'], ['187ma1PHux0', 'How to help your teen recognize their potential']],
+			m: [['CN1ryjNsfDQ', 'You’re not moving backwards'], ['IRPnZcyDiMg', 'You deserve to be accepted'], ['D4KOdNhOkv0', 'You can ask for help'], ['50mN92UZ5ek', 'It’s on your parents to accept you'], ['T21yGpsTW8A', 'People in your life care']] },
+		danny: { p: [['07nfjDg91NE', 'How to validate your teen’s experience and offer help when they are ready'], ['bj5CaDgHcOI', 'How to be there for difficult conversations with your teen'], ['DtYSK5zNp5o', 'How to be there in times of crisis']],
+			m: [['daRVKDvC_s8', 'Adjusting to a new normal'], ['b_LY1nNSREc', 'It’s okay to be vulnerable'], ['ICivAKEjOgw', 'You are going to be okay']] },
+		emily: { p: [['ACQXMI9sbuo', 'How to be there for your teen who is supporting a friend in need'], ['9MmW4tm6CZQ', 'How to be emotionally attuned'], ['y3MXVcgoCfA', 'How to offer a new, supportive perspective to a teen in crisis'], ['IH0I_sEHqnI', 'How to support a friend in need']],
+			m: [['giG1m5Le46w', 'Listen to a friend in need'], ['jkkEcHlEcIo', 'You can tell someone'], ['qs-KGw-_wkM', 'You can find support'], ['QjAoPDesAhw', 'Remember that people care about you']] },
+		kaia: { p: [['jiqwaqnchho', 'Playbook, volume 1'], ['0qSdKqMa-8Y', 'Playbook, volume 2'], ['ARdLV9t2MxA', 'Playbook, volume 3']],
+			m: [['UtRwW7LgYuw', 'Moments, volume 1'], ['mrPJAl20pyo', 'Moments, volume 2'], ['U3erdlzITvk', 'Moments, volume 3']] },
+		vince: { p: [['ghLACl4EhSY', 'Comparing ourselves to others'], ['K8eRXEmjK1M', 'Navigating negative emotions'], ['mGqL0QLDxwI', 'Peer support']],
+			m: [['BsLD7R15Cwo', 'Moments, volume 4'], ['DZ4L_BHpdeg', 'Moments, volume 5'], ['iPU6ToLIz5Y', 'Moments, volume 6']] },
+		raquelle: { p: [['KCcDlgUYjW8', 'Bullying in younger vs. older children'], ['aHYlGCjAHWA', 'Being a trusted adult'], ['CmopaR00diM', 'The emotional impact of bullying'], ['M7dXFud2e78', 'The parent–child relationship']], m: [] }
+	};
+	function videoList(items, label, title) {
+		if (!items.length) return '';
+		return '<p class="text-label-button-small mliwl-guidance-label">' + label + '</p><ul class="mliwl-guidance-list">' + items.map(function (v) {
+			return '<li><a href="https://www.youtube.com/watch?v=' + v[0] + '" data-video-id="' + v[0] + '" data-video-title="' + label.replace(/s$/, '') + ': ' + v[1] + ' (' + title + ')">' +
+				'<svg aria-hidden="true"><use href="#i-play"/></svg><span>' + v[1] + '</span></a></li>';
+		}).join('') + '</ul>';
+	}
 	var playbooks = document.getElementById('playbook-grid');
-	if (playbooks) resourceCards(playbooks, { download: 'Playbook', watch: 'Watch', file: 'parent playbook',
-		desc: '[Playbook title from the PDF cover, e.g. “How to support a loved one with their mental health struggles”]',
-		meta: 'Parent playbook · PDF · [size]' });
+	if (playbooks) {
+		playbooks.innerHTML = stories.map(function (s) {
+			var slug = s.slug || s.name.toLowerCase();
+			var title = s.title || (s.name + '’s story');
+			var g = guidance[slug];
+			var meta = g.p.length + ' playbooks' + (g.m.length ? ' · ' + g.m.length + ' Moments' : '') + ' · Video';
+			return '<li id="playbook-' + slug + '" data-tags="' + s.tags.join(' ') + '"><article class="mliwl-playbook-card">' +
+				'<div class="media"><img src="assets/img/story-' + slug + '.webp" width="576" height="432" alt="" loading="lazy"></div>' +
+				'<div class="body"><span class="mliwl-tag">' + s.topic + '</span>' +
+				'<h3 class="text-heading-h4">' + title + '</h3>' +
+				'<p class="text-caption meta">' + meta + '</p>' +
+				videoList(g.p, 'Playbooks', title) + videoList(g.m, 'Moments', title) +
+				'<div class="mliwl-actions">' +
+				'<a class="mliwl-btn mliwl-btn-outline mliwl-btn-sm" href="story-' + slug + '.html"><svg aria-hidden="true"><use href="#i-play"/></svg>Watch the story<span class="screen-reader-text">: ' + title + '</span></a>' +
+				'</div></div></article></li>';
+		}).join('');
+	}
+
+	// ---- Video dialog (For parents): plays a playbook or Moment. Without JS the link opens YouTube. ----
+	var vdlg = document.getElementById('video-dialog');
+	if (vdlg && vdlg.showModal) {
+		var vOpener = null;
+		var vFrame = document.getElementById('video-frame');
+		document.addEventListener('click', function (e) {
+			var a = e.target.closest && e.target.closest('[data-video-id]');
+			if (!a) return;
+			e.preventDefault();
+			vOpener = a;
+			var t = a.getAttribute('data-video-title');
+			document.getElementById('video-title').textContent = a.textContent;
+			document.getElementById('video-sub').textContent = t.slice(t.lastIndexOf('(') + 1, -1) + ' · ' + t.split(':')[0] + ' · ParentGuidance.org';
+			var f = document.createElement('iframe');
+			f.src = 'https://www.youtube-nocookie.com/embed/' + a.getAttribute('data-video-id') + '?rel=0&modestbranding=1&autoplay=1';
+			f.title = t;
+			f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+			f.allowFullscreen = true;
+			f.referrerPolicy = 'strict-origin-when-cross-origin';
+			vFrame.innerHTML = '';
+			vFrame.appendChild(f);
+			vdlg.showModal();
+		});
+		vdlg.querySelector('.mliwl-dialog-close').addEventListener('click', function () { vdlg.close(); });
+		vdlg.addEventListener('click', function (e) { if (e.target === vdlg) vdlg.close(); });
+		vdlg.addEventListener('close', function () { vFrame.innerHTML = ''; if (vOpener) vOpener.focus(); });
+	}
 	var lessons = document.getElementById('lesson-grid');
 	if (lessons) resourceCards(lessons, { download: 'Download', watch: 'Watch story', file: 'lesson plan', altFile: 'classroom activities',
 		desc: '[Client copy: what students learn in this lesson, in one or two lines.]',
