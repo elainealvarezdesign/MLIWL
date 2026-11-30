@@ -61,6 +61,8 @@ DURATION = {
  "e7Zw3wF7a-8": "1:00", "8AdBvbjgFBo": "4:41", "6JmPWTu9kNs": "5:41", "_KzgMJhcmXo": "5:36", "igoYAbfphOE": "4:41",
  "HCY9eeS5IL4": "0:56", "gctypUcTLyg": "5:15", "rqZvp0gnsrM": "5:22",
  "eCPYIYrYwmw": "0:38", "CwLyLMSx81M": "4:03", "GzACs2yieGo": "5:46",
+ # Not in the screenshot: placeholder = average episode length (5:06) until the client confirms
+ "tjlKxi8oQ_w": "5:06", "tJsGGsPNakw": "5:06",
 }
 TOTAL_MIN = {"amie": 19}  # Amie episode 3 is not readable in the screenshot: total from her "complete story" video (18:57)
 
@@ -158,7 +160,7 @@ def build_stories():
         total = TOTAL_MIN.get(st["slug"]) or (round(sum(secs(d) for d in eps) / 60) if eps and all(eps) else None)
         total_txt = f"{total} min" if total else "[total min]"
         if st.get("film"):
-            looks = dict(episode_tag="Short film", summary_line="Award-winning short film · [mm:ss]",
+            looks = dict(episode_tag="Short film", summary_line=f"Award-winning short film · {DURATION.get(first, '[mm:ss]')}",
                          list_heading="Watch", list_line="Award-winning short film")
         else:
             looks = dict(episode_tag=f"Episode 1 of {st['count']}", summary_line=f"{st['count']} episodes · {total_txt} · Animated short",
