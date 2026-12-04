@@ -116,6 +116,61 @@
 		}).join('');
 	}
 
+	// ---- For parents & educators (Home). Pick a role and a story; the resource card shows that story's
+	// parent playbooks or its lesson plan. Without JS the section keeps its static links. Canvas: option 2B. ----
+	var adults = document.querySelector('.mliwl-adults');
+	if (adults) {
+		var roleViews = {
+			parent: { heading: 'Start the conversation at home', steps: [
+				['Watch together', 'Each episode is 5–10 minutes. Watch it with your teen, or first on your own.'],
+				['Use a playbook', 'Short videos show you what to say, and what to avoid saying.'],
+				['Know the warning signs', 'Learn when to step in, and who to call — 988 is free, 24/7.']] },
+			educator: { heading: 'Teach it in one class period', steps: [
+				['Watch together', 'Show a 5–10 minute episode in class. Captions and Spanish audio are available.'],
+				['Talk about it', 'Use the discussion guide to start an open, judgment-free conversation.'],
+				['Know where to send help', 'Share 988 and the help lines. The lesson plan explains what to do if a student opens up.']] }
+		};
+		var storyList = document.getElementById('adults-stories');
+		storyList.innerHTML = stories.map(function (s) {
+			var slug = s.slug || s.name.toLowerCase();
+			return '<li><button type="button" class="mliwl-adults-story" data-pick-story="' + slug + '" aria-pressed="false">' +
+				'<span class="art"><img src="assets/img/character-' + slug + '.webp" alt="" loading="lazy"></span>' +
+				'<span class="label"><span class="name">' + s.name + '</span><span class="topic">' + s.topic + '</span></span></button></li>';
+		}).join('');
+		var renderAdults = function () {
+			var role = adults.getAttribute('data-role');
+			var slug = adults.getAttribute('data-story');
+			var s = stories.filter(function (x) { return (x.slug || x.name.toLowerCase()) === slug; })[0];
+			var title = s.title ? '“' + s.title + '”' : (s.name + '’s story');
+			var v = roleViews[role];
+			adults.querySelectorAll('[data-pick-role]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-pick-role') === role ? 'true' : 'false'); });
+			adults.querySelectorAll('[data-pick-story]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-pick-story') === slug ? 'true' : 'false'); });
+			document.getElementById('adults-heading').textContent = v.heading;
+			document.getElementById('adults-steps').innerHTML = v.steps.map(function (st, i) {
+				return '<li><span class="mliwl-adults-num" aria-hidden="true">' + (i + 1) + '</span><div><p class="text-body-strong">' + st[0] + '</p><p class="text-body-small">' + st[1] + '</p></div></li>';
+			}).join('');
+			var parent = role === 'parent';
+			var lesson = s.slug ? 'Classroom activities for ' + title + ', grades 6–12' : 'Lesson plan for ' + title + ', grades 6–12';
+			var items = parent ? guidance[slug].p.map(function (p) { return p[1]; }) : [lesson, 'Discussion guide', 'Safe-viewing checklist', 'Help lines to share with students'];
+			var icon = parent ? 'i-play' : 'i-book';
+			document.getElementById('adults-resources').innerHTML =
+				'<p class="text-eyebrow mliwl-adults-label">' + (parent ? s.name + '’s parent playbooks' : 'For ' + title) + '</p>' +
+				'<ul class="mliwl-adults-list">' + items.map(function (t) { return '<li><svg aria-hidden="true"><use href="#' + icon + '"/></svg><span>' + t + '</span></li>'; }).join('') + '</ul>' +
+				'<a class="mliwl-btn mliwl-btn-primary" href="' + (parent ? 'parents.html#playbook-' + slug : 'story-' + slug + '.html#teach') + '">' +
+				(parent ? 'Open ' + s.name + '’s playbooks' : (s.slug ? 'Get the classroom activities' : 'Get the lesson plan')) + '<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>';
+		};
+		adults.addEventListener('click', function (e) {
+			var b = e.target.closest && e.target.closest('[data-pick-role], [data-pick-story]');
+			if (!b) return;
+			if (b.hasAttribute('data-pick-role')) adults.setAttribute('data-role', b.getAttribute('data-pick-role'));
+			else adults.setAttribute('data-story', b.getAttribute('data-pick-story'));
+			renderAdults();
+		});
+		adults.querySelector('.mliwl-role-toggle').hidden = false;
+		storyList.hidden = false;
+		renderAdults();
+	}
+
 	// ---- Video dialog (For parents): plays a playbook or Moment. Without JS the link opens YouTube. ----
 	var vdlg = document.getElementById('video-dialog');
 	if (vdlg && vdlg.showModal) {
