@@ -97,27 +97,47 @@
 				'<svg aria-hidden="true"><use href="#i-play"/></svg><span>' + v[1] + '</span></a></li>';
 		}).join('') + '</ul>';
 	}
-	var playbooks = document.getElementById('playbook-grid');
-	if (playbooks) {
-		playbooks.innerHTML = stories.map(function (s) {
-			var slug = s.slug || s.name.toLowerCase();
-			var title = s.title || (s.name + '’s story');
-			var g = guidance[slug];
-			var meta = g.p.length + ' playbooks' + (g.m.length ? ' · ' + g.m.length + ' Moments' : '') + ' · Video';
-			return '<li id="playbook-' + slug + '" data-tags="' + s.tags.join(' ') + '"><article class="mliwl-playbook-card">' +
-				'<div class="media"><img src="assets/img/story-' + slug + '.webp" width="576" height="432" alt="" loading="lazy"></div>' +
-				'<div class="body"><span class="mliwl-tag">' + s.topic + '</span>' +
-				'<h3 class="text-heading-h4">' + title + '</h3>' +
-				'<p class="text-caption meta">' + meta + '</p>' +
-				videoList(g.p, 'Playbooks', title) + videoList(g.m, 'Moments', title) +
-				'<div class="mliwl-actions">' +
-				'<a class="mliwl-btn mliwl-btn-outline mliwl-btn-sm" href="story-' + slug + '.html"><svg aria-hidden="true"><use href="#i-play"/></svg>Watch the story<span class="screen-reader-text">: ' + title + '</span></a>' +
-				'</div></div></article></li>';
+	// ---- Playbooks by story (For parents). The section takes the chosen story's color; the card lists its playbooks
+	// and Moments, which play in the video dialog. #playbook-<slug> in the URL picks that story. Canvas: option 2C. ----
+	var guide = document.querySelector('.mliwl-story-guide');
+	if (guide) {
+		var slugOf = function (s) { return s.slug || s.name.toLowerCase(); };
+		var chipsEl = document.getElementById('guide-chips');
+		chipsEl.innerHTML = stories.map(function (s) {
+			return '<button type="button" class="mliwl-guide-chip" data-guide-story="' + slugOf(s) + '" aria-pressed="false">' + s.name + '</button>';
 		}).join('');
+		var renderGuide = function (slug) {
+			var s = stories.filter(function (x) { return slugOf(x) === slug; })[0];
+			var g = guidance[slug];
+			var title = s.title ? '“' + s.title + '”' : (s.name + '’s story');
+			guide.setAttribute('data-story', slug);
+			chipsEl.querySelectorAll('[data-guide-story]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-guide-story') === slug ? 'true' : 'false'); });
+			document.getElementById('playbooks-title').textContent = title;
+			document.getElementById('guide-desc').textContent = s.desc;
+			document.getElementById('guide-meta').textContent = g.p.length + ' playbooks' + (g.m.length ? ' · ' + g.m.length + ' Moments' : '') + ' · Video · ParentGuidance.org';
+			document.getElementById('guide-actions').innerHTML = '<a class="mliwl-btn mliwl-btn-outline-inverse" href="story-' + slug + '.html"><svg aria-hidden="true"><use href="#i-play"/></svg>' + (s.watch || ('Watch ' + s.name + '’s story')) + '</a>';
+			document.getElementById('guide-art').src = 'assets/img/character-' + slug + '.webp';
+			document.getElementById('guide-videos').innerHTML = videoList(g.p, 'Playbooks', title) + videoList(g.m, 'Moments', title);
+		};
+		var fromHash = function (scroll) {
+			var m = /^#playbook-([a-z]+)$/.exec(location.hash);
+			if (!m || !guidance[m[1]]) return false;
+			renderGuide(m[1]);
+			if (scroll) guide.scrollIntoView();
+			return true;
+		};
+		chipsEl.addEventListener('click', function (e) {
+			var b = e.target.closest && e.target.closest('[data-guide-story]');
+			if (b) renderGuide(b.getAttribute('data-guide-story'));
+		});
+		window.addEventListener('hashchange', function () { fromHash(true); });
+		guide.querySelector('.mliwl-guide-pick').hidden = false;
+		if (!fromHash(true)) renderGuide('amie');
 	}
 
-	// ---- For parents & educators (Home). Pick a role and a story; the resource card shows that story's
-	// parent playbooks or its lesson plan. Without JS the section keeps its static links. Canvas: option 2B. ----
+	// ---- For parents & educators (Home). Pick a role and a story: the steps and button follow the role, and the
+	// story card lists that story's parent playbooks or what comes with its lesson plan. Without JS the section keeps
+	// its static links. Canvas: option 2, "Pick your role". ----
 	var adults = document.querySelector('.mliwl-adults');
 	if (adults) {
 		var roleViews = {
@@ -133,9 +153,8 @@
 		var storyList = document.getElementById('adults-stories');
 		storyList.innerHTML = stories.map(function (s) {
 			var slug = s.slug || s.name.toLowerCase();
-			return '<li><button type="button" class="mliwl-adults-story" data-pick-story="' + slug + '" aria-pressed="false">' +
-				'<span class="art"><img src="assets/img/character-' + slug + '.webp" alt="" loading="lazy"></span>' +
-				'<span class="label"><span class="name">' + s.name + '</span><span class="topic">' + s.topic + '</span></span></button></li>';
+			return '<li><button type="button" class="mliwl-adults-avatar" data-pick-story="' + slug + '" aria-pressed="false" aria-label="' + s.name + '" title="' + s.name + '">' +
+				'<img src="assets/img/character-' + slug + '.webp" alt="" loading="lazy"></button></li>';
 		}).join('');
 		var renderAdults = function () {
 			var role = adults.getAttribute('data-role');
@@ -143,21 +162,26 @@
 			var s = stories.filter(function (x) { return (x.slug || x.name.toLowerCase()) === slug; })[0];
 			var title = s.title ? '“' + s.title + '”' : (s.name + '’s story');
 			var v = roleViews[role];
+			var parent = role === 'parent';
 			adults.querySelectorAll('[data-pick-role]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-pick-role') === role ? 'true' : 'false'); });
 			adults.querySelectorAll('[data-pick-story]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-pick-story') === slug ? 'true' : 'false'); });
-			document.getElementById('adults-heading').textContent = v.heading;
+			document.getElementById('start-title').textContent = v.heading;
 			document.getElementById('adults-steps').innerHTML = v.steps.map(function (st, i) {
 				return '<li><span class="mliwl-adults-num" aria-hidden="true">' + (i + 1) + '</span><div><p class="text-body-strong">' + st[0] + '</p><p class="text-body-small">' + st[1] + '</p></div></li>';
 			}).join('');
-			var parent = role === 'parent';
-			var lesson = s.slug ? 'Classroom activities for ' + title + ', grades 6–12' : 'Lesson plan for ' + title + ', grades 6–12';
+			document.getElementById('adults-cta').innerHTML = '<a class="mliwl-btn mliwl-btn-primary" href="' +
+				(parent ? 'parents.html#playbook-' + slug : 'story-' + slug + '.html#teach') + '">' +
+				(parent ? 'Open ' + s.name + '’s playbooks' : (s.slug ? 'Get the classroom activities' : 'Get the lesson plan')) + '<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>';
+			document.querySelector('.mliwl-adults-art').setAttribute('data-art', slug);
+			document.getElementById('adults-art').src = 'assets/img/character-' + slug + '.webp';
+			document.getElementById('adults-name').textContent = title;
+			document.getElementById('adults-topic').textContent = s.topic;
+			var lesson = (s.slug ? 'Classroom activities' : 'Lesson plan') + ' for grades 6–12';
 			var items = parent ? guidance[slug].p.map(function (p) { return p[1]; }) : [lesson, 'Discussion guide', 'Safe-viewing checklist', 'Help lines to share with students'];
 			var icon = parent ? 'i-play' : 'i-book';
 			document.getElementById('adults-resources').innerHTML =
-				'<p class="text-eyebrow mliwl-adults-label">' + (parent ? s.name + '’s parent playbooks' : 'For ' + title) + '</p>' +
-				'<ul class="mliwl-adults-list">' + items.map(function (t) { return '<li><svg aria-hidden="true"><use href="#' + icon + '"/></svg><span>' + t + '</span></li>'; }).join('') + '</ul>' +
-				'<a class="mliwl-btn mliwl-btn-primary" href="' + (parent ? 'parents.html#playbook-' + slug : 'story-' + slug + '.html#teach') + '">' +
-				(parent ? 'Open ' + s.name + '’s playbooks' : (s.slug ? 'Get the classroom activities' : 'Get the lesson plan')) + '<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>';
+				'<p class="text-eyebrow mliwl-adults-label">' + (parent ? 'Parent playbooks for this story' : 'In the lesson plan') + '</p>' +
+				'<ul class="mliwl-adults-list">' + items.map(function (t) { return '<li><svg aria-hidden="true"><use href="#' + icon + '"/></svg><span>' + t + '</span></li>'; }).join('') + '</ul>';
 		};
 		adults.addEventListener('click', function (e) {
 			var b = e.target.closest && e.target.closest('[data-pick-role], [data-pick-story]');
@@ -167,7 +191,7 @@
 			renderAdults();
 		});
 		adults.querySelector('.mliwl-role-toggle').hidden = false;
-		storyList.hidden = false;
+		adults.querySelector('.mliwl-adults-pick').hidden = false;
 		renderAdults();
 	}
 
@@ -207,7 +231,7 @@
 
 	// ---- Filter chips: topic (data-topic) and grade (data-grade), combined ----
 	var count = document.getElementById('story-count');
-	var filterList = grid || playbooks || lessons || document.getElementById('article-grid');
+	var filterList = grid || lessons || document.getElementById('article-grid');
 	var noun = (count && count.getAttribute('data-noun')) || 'story';
 	var plural = noun === 'story' ? 'stories' : noun + 's';
 	var active = { topic: 'all', grade: 'all' };

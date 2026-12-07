@@ -138,27 +138,26 @@
   </div>
 </section>
 
-<!-- ========== Playbooks by story (Elementor: Loop Grid + taxonomy filter) ========== -->
-<section id="playbooks" class="mliwl-band mliwl-bg-muted" aria-labelledby="playbooks-title">
+<!-- ========== Playbooks by story (canvas option 2C: the story sets the color) ========== -->
+<section id="playbooks" class="mliwl-band mliwl-story-guide" data-story="amie" aria-labelledby="playbooks-title">
   <div class="mliwl-inner">
-    <div class="mliwl-section-header">
-      <p class="text-eyebrow mliwl-eyebrow">Playbooks</p>
-      <h2 id="playbooks-title" class="text-heading-h2">Pick the story you watched</h2>
-    </div>
-    <div class="site-stack-16">
-      <div class="mliwl-chip-group" role="group" aria-label="Filter stories by topic">
-        <button class="mliwl-chip" type="button" aria-pressed="true" data-topic="all">All topics</button>
-        <button class="mliwl-chip" type="button" aria-pressed="false" data-topic="suicide">Suicide</button>
-        <button class="mliwl-chip" type="button" aria-pressed="false" data-topic="bullying">Bullying</button>
-        <button class="mliwl-chip" type="button" aria-pressed="false" data-topic="substance">Substance use</button>
-        <button class="mliwl-chip" type="button" aria-pressed="false" data-topic="lgbtq">LGBTQ+</button>
-        <button class="mliwl-chip" type="button" aria-pressed="false" data-topic="trauma">Trauma</button>
-        <button class="mliwl-chip" type="button" aria-pressed="false" data-topic="abuse">Abuse</button>
-        <button class="mliwl-chip" type="button" aria-pressed="false" data-topic="body">Body image</button>
+    <div class="mliwl-guide-main">
+      <div class="mliwl-guide-text">
+        <p class="text-eyebrow">Pick the story you watched</p>
+        <h2 id="playbooks-title" class="text-heading-h1">Parent playbooks for every story</h2>
+        <p class="text-body-default" id="guide-desc">Each story has short how-to videos for parents, and Moments to watch with your teen.</p>
+        <p class="text-caption" id="guide-meta">8 stories · Video · ParentGuidance.org</p>
+        <div class="mliwl-actions" id="guide-actions"><a class="mliwl-btn mliwl-btn-outline-inverse" href="watch.html"><svg aria-hidden="true"><use href="#i-play"/></svg>Watch the stories</a></div>
       </div>
-      <p class="text-body-small mliwl-muted-text" role="status" id="story-count" data-noun="story">Showing 8 stories</p>
+      <div class="mliwl-guide-art" aria-hidden="true"><img id="guide-art" src="assets/img/character-amie.webp" width="477" height="792" alt="" loading="lazy"></div>
+      <div class="mliwl-guide-card" id="guide-videos" aria-live="polite">
+        <p class="text-body-default">Playbooks and Moments for each story are free at <a href="https://parentguidance.org">ParentGuidance.org</a>.</p>
+      </div>
     </div>
-    <ul class="mliwl-card-grid mliwl-playbook-grid" id="playbook-grid"></ul>
+    <div class="mliwl-guide-pick" hidden>
+      <p class="text-eyebrow" id="guide-pick-label">Choose a story</p>
+      <div class="mliwl-guide-chips" role="group" aria-labelledby="guide-pick-label" id="guide-chips"></div>
+    </div>
   </div>
 </section>
 
