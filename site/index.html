@@ -150,35 +150,40 @@
   </div>
 </section>
 
-<!-- ========== For parents & educators (canvas option 2B) ========== -->
-<section id="start-here" class="mliwl-band mliwl-bg-subtle" aria-labelledby="start-title">
+<!-- ========== For parents & educators (canvas option 2: pick your role) ========== -->
+<section id="start-here" class="mliwl-band" aria-labelledby="start-title">
   <div class="mliwl-inner mliwl-adults" data-role="parent" data-story="amie">
-    <div class="mliwl-adults-head">
-      <div class="mliwl-section-header">
-        <p class="text-eyebrow mliwl-eyebrow">For the adults in their life</p>
-        <h2 id="start-title" class="text-heading-h2">Pick a story. We’ll show you how to help.</h2>
-      </div>
+    <div class="mliwl-adults-main">
+      <p class="text-eyebrow mliwl-eyebrow">For the adults in their life</p>
       <div class="mliwl-role-toggle" role="group" aria-label="I am a" hidden>
         <button type="button" class="mliwl-role" data-pick-role="parent" aria-pressed="true">I’m a parent</button>
         <button type="button" class="mliwl-role" data-pick-role="educator" aria-pressed="false">I’m an educator</button>
       </div>
-    </div>
-    <ul class="mliwl-adults-stories" id="adults-stories" aria-label="Choose a story" hidden></ul>
-    <div class="mliwl-adults-details">
-      <div class="mliwl-adults-card mliwl-adults-resources" id="adults-resources" aria-live="polite">
-        <p class="text-eyebrow mliwl-adults-label">Free tools for every story</p>
-        <ul class="mliwl-adults-list">
-          <li><a href="parents.html#playbooks">Parent playbooks, for every story</a></li>
-          <li><a href="educators.html#lessons">Lesson plans for grades 6–12</a></li>
-        </ul>
+      <h2 id="start-title" class="text-heading-h1">Start the conversation at home</h2>
+      <ol class="mliwl-adults-steps" id="adults-steps">
+        <li><span class="mliwl-adults-num" aria-hidden="true">1</span><div><p class="text-body-strong">Watch together</p><p class="text-body-small">Each episode is 5–10 minutes. Watch it with your teen, or first on your own.</p></div></li>
+        <li><span class="mliwl-adults-num" aria-hidden="true">2</span><div><p class="text-body-strong">Use a playbook</p><p class="text-body-small">Short videos show you what to say, and what to avoid saying.</p></div></li>
+        <li><span class="mliwl-adults-num" aria-hidden="true">3</span><div><p class="text-body-strong">Know the warning signs</p><p class="text-body-small">Learn when to step in, and who to call — 988 is free, 24/7.</p></div></li>
+      </ol>
+      <div class="mliwl-actions" id="adults-cta">
+        <a class="mliwl-btn mliwl-btn-primary" href="parents.html#playbooks">Open the parent playbooks<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="mliwl-btn mliwl-btn-outline" href="educators.html#lessons">Lesson plans for educators</a>
       </div>
-      <div class="mliwl-adults-card mliwl-adults-how">
-        <h3 class="text-heading-h3" id="adults-heading">Start the conversation at home</h3>
-        <ol class="mliwl-adults-steps" id="adults-steps">
-          <li><span class="mliwl-adults-num" aria-hidden="true">1</span><div><p class="text-body-strong">Watch together</p><p class="text-body-small">Each episode is 5–10 minutes. Watch it with your teen, or first on your own.</p></div></li>
-          <li><span class="mliwl-adults-num" aria-hidden="true">2</span><div><p class="text-body-strong">Use a playbook</p><p class="text-body-small">Short videos show you what to say, and what to avoid saying.</p></div></li>
-          <li><span class="mliwl-adults-num" aria-hidden="true">3</span><div><p class="text-body-strong">Know the warning signs</p><p class="text-body-small">Learn when to step in, and who to call — 988 is free, 24/7.</p></div></li>
-        </ol>
+    </div>
+    <div class="mliwl-adults-side">
+      <div class="mliwl-adults-card" id="adults-card">
+        <div class="mliwl-adults-art" data-art="amie"><img id="adults-art" src="assets/img/character-amie.webp" width="477" height="792" alt="" loading="lazy"><p class="mliwl-adults-badge"><strong id="adults-name">Every story</strong><span id="adults-topic">8 stories, free tools for each</span></p></div>
+        <div class="mliwl-adults-body" id="adults-resources" aria-live="polite">
+          <p class="text-eyebrow mliwl-adults-label">Free tools for every story</p>
+          <ul class="mliwl-adults-list">
+            <li><svg aria-hidden="true"><use href="#i-play"/></svg><span>Parent playbooks and Moments videos</span></li>
+            <li><svg aria-hidden="true"><use href="#i-book"/></svg><span>Lesson plans for grades 6–12</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mliwl-adults-pick" hidden>
+        <p class="text-eyebrow mliwl-adults-label" id="adults-pick-label">Choose a story</p>
+        <ul class="mliwl-adults-avatars" id="adults-stories" aria-labelledby="adults-pick-label"></ul>
       </div>
     </div>
   </div>
