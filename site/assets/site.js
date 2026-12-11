@@ -97,6 +97,41 @@
 				'<svg aria-hidden="true"><use href="#i-play"/></svg><span>' + v[1] + '</span></a></li>';
 		}).join('') + '</ul>';
 	}
+	// ---- For Parents hero: pick a worry, the hero takes that story's color and shows three of its playbooks. The button
+	// jumps to #playbook-<slug>, which opens that story in the playbooks section below. Canvas: For Parents hero 2. ----
+	var ph = document.querySelector('.mliwl-parents-hero');
+	if (ph) {
+		var phTopics = [['Suicide', 'amie'], ['Bullying', 'raquelle'], ['Substance use', 'kyle'], ['LGBTQ+', 'dante'], ['Trauma', 'danny'], ['Abuse', 'emily'], ['Body image', 'vince']];
+		var phChips = document.getElementById('ph-topics');
+		phChips.innerHTML = phTopics.map(function (t, i) {
+			return '<button type="button" class="mliwl-guide-chip" data-ph-topic="' + i + '" aria-pressed="false">' + t[0] + '</button>';
+		}).join('');
+		var renderHero = function (i) {
+			var t = phTopics[i], slug = t[1], g = guidance[slug];
+			var s = stories.filter(function (x) { return (x.slug || x.name.toLowerCase()) === slug; })[0];
+			var title = s.title ? '“' + s.title + '”' : (s.name + '’s story');
+			ph.setAttribute('data-story', slug);
+			phChips.querySelectorAll('[data-ph-topic]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-ph-topic') === String(i) ? 'true' : 'false'); });
+			document.getElementById('ph-art').src = 'assets/img/character-' + slug + '.webp';
+			document.getElementById('ph-card').innerHTML =
+				'<p class="text-eyebrow mliwl-ph-label">' + t[0] + ' · ' + title + '</p>' +
+				videoList(g.p.slice(0, 3), 'Playbooks', title).replace(/^<p[^>]*>Playbooks<\/p>/, '') +
+				'<p class="text-caption mliwl-ph-meta">' + g.p.length + ' playbooks' + (g.m.length ? ' · ' + g.m.length + ' Moments' : '') + ' · free video · ParentGuidance.org</p>' +
+				'<a class="mliwl-btn mliwl-btn-primary" href="#playbook-' + slug + '">' + (s.title ? 'Open the playbooks' : 'Open ' + s.name + '’s playbooks') + '<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>';
+		};
+		phChips.addEventListener('click', function (e) {
+			var b = e.target.closest && e.target.closest('[data-ph-topic]');
+			if (b) renderHero(+b.getAttribute('data-ph-topic'));
+		});
+		// Same story picked twice: the hash doesn't change, so nudge the playbooks section ourselves.
+		document.getElementById('ph-card').addEventListener('click', function (e) {
+			var a = e.target.closest && e.target.closest('a[href^="#playbook-"]');
+			if (a && location.hash === a.getAttribute('href')) { e.preventDefault(); window.dispatchEvent(new HashChangeEvent('hashchange')); }
+		});
+		ph.querySelector('.mliwl-ph-topics').hidden = false;
+		renderHero(0);
+	}
+
 	// ---- Playbooks by story (For parents). The section takes the chosen story's color; the card lists its playbooks
 	// and Moments, which play in the video dialog. #playbook-<slug> in the URL picks that story. Canvas: option 2C. ----
 	var guide = document.querySelector('.mliwl-story-guide');

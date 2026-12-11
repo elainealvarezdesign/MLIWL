@@ -729,15 +729,15 @@ img.mliwl-person-photo { display: block; object-fit: cover; }
 
 /* ---------- Playbooks by story (For parents, canvas option 2C: the story sets the color) ----------
    The band takes a darkened (70%) version of the chosen story's color so white text passes contrast. */
-.mliwl-story-guide { --guide-color: var(--color-character-amie); background: color-mix(in srgb, var(--guide-color) 70%, black); color: var(--color-text-inverse); transition: background-color .3s ease; }
-.mliwl-story-guide[data-story="amie"] { --guide-color: var(--color-character-amie); }
-.mliwl-story-guide[data-story="kyle"] { --guide-color: var(--color-character-kyle); }
-.mliwl-story-guide[data-story="dante"] { --guide-color: var(--color-character-dante); }
-.mliwl-story-guide[data-story="danny"] { --guide-color: var(--color-character-danny); }
-.mliwl-story-guide[data-story="emily"] { --guide-color: var(--color-character-emily); }
-.mliwl-story-guide[data-story="kaia"] { --guide-color: var(--color-character-kaia); }
-.mliwl-story-guide[data-story="vince"] { --guide-color: var(--color-character-vince); }
-.mliwl-story-guide[data-story="raquelle"] { --guide-color: var(--color-character-raquelle); }
+.mliwl-story-guide, .mliwl-parents-hero { --guide-color: var(--color-character-amie); background: color-mix(in srgb, var(--guide-color) 70%, black); color: var(--color-text-inverse); transition: background-color .3s ease; }
+:is(.mliwl-story-guide, .mliwl-parents-hero)[data-story="amie"] { --guide-color: var(--color-character-amie); }
+:is(.mliwl-story-guide, .mliwl-parents-hero)[data-story="kyle"] { --guide-color: var(--color-character-kyle); }
+:is(.mliwl-story-guide, .mliwl-parents-hero)[data-story="dante"] { --guide-color: var(--color-character-dante); }
+:is(.mliwl-story-guide, .mliwl-parents-hero)[data-story="danny"] { --guide-color: var(--color-character-danny); }
+:is(.mliwl-story-guide, .mliwl-parents-hero)[data-story="emily"] { --guide-color: var(--color-character-emily); }
+:is(.mliwl-story-guide, .mliwl-parents-hero)[data-story="kaia"] { --guide-color: var(--color-character-kaia); }
+:is(.mliwl-story-guide, .mliwl-parents-hero)[data-story="vince"] { --guide-color: var(--color-character-vince); }
+:is(.mliwl-story-guide, .mliwl-parents-hero)[data-story="raquelle"] { --guide-color: var(--color-character-raquelle); }
 .mliwl-story-guide .text-eyebrow, .mliwl-story-guide .text-caption, .mliwl-story-guide h2, .mliwl-story-guide .mliwl-guide-text p { color: var(--color-text-inverse); }
 .mliwl-story-guide .mliwl-guide-text a { color: inherit; }
 .mliwl-guide-main { display: grid; grid-template-columns: minmax(0, 1fr) 280px minmax(0, 440px); gap: var(--space-48); align-items: end; }
@@ -765,4 +765,30 @@ img.mliwl-person-photo { display: block; object-fit: cover; }
 	.mliwl-guide-art { display: none; }
 	.mliwl-guide-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.mliwl-guide-text .mliwl-actions, .mliwl-guide-text .mliwl-btn { width: 100%; }
+}
+
+/* ---------- For Parents hero (canvas: For Parents hero 2). Shares the story colors with .mliwl-story-guide. ---------- */
+.mliwl-parents-hero { padding-bottom: 0; }
+.mliwl-parents-hero > .mliwl-inner { display: grid; grid-template-columns: minmax(0, 1fr) 260px minmax(0, 380px); gap: var(--space-32); align-items: stretch; }
+.mliwl-ph-text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-20); padding-bottom: var(--layout-section-y); }
+.mliwl-parents-hero .mliwl-ph-text > *, .mliwl-parents-hero .mliwl-ph-text .text-eyebrow { color: var(--color-text-inverse); }
+.mliwl-ph-topics { display: flex; flex-direction: column; gap: var(--space-12); }
+.mliwl-ph-link { color: var(--color-text-inverse); font-weight: var(--font-weight-bold); text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
+.mliwl-ph-art { position: relative; min-width: 0; display: flex; align-items: flex-end; justify-content: center; }
+.mliwl-ph-art img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; object-position: bottom; }
+.mliwl-ph-card { align-self: center; margin-bottom: var(--layout-section-y); display: flex; flex-direction: column; align-items: stretch; gap: var(--space-8); padding: var(--space-24); border-radius: var(--radius-xl); background: var(--color-bg-surface); color: var(--color-text-primary); }
+.mliwl-ph-card .text-eyebrow, .mliwl-ph-card p { color: var(--color-text-secondary); margin: 0; }
+.mliwl-ph-card .mliwl-btn { margin-top: var(--space-8); justify-content: center; }
+@media (max-width: 1023px) {
+	.mliwl-parents-hero > .mliwl-inner { grid-template-columns: 220px minmax(0, 1fr); align-items: end; }
+	.mliwl-ph-text { grid-column: 1 / -1; padding-bottom: 0; }
+	.mliwl-ph-art img { max-height: 380px; }
+}
+@media (max-width: 767px) {
+	.mliwl-parents-hero { padding-bottom: var(--layout-section-y); }
+	.mliwl-parents-hero > .mliwl-inner { grid-template-columns: minmax(0, 1fr); gap: var(--space-24); }
+	.mliwl-ph-art { height: 220px; overflow: hidden; align-items: flex-start; margin-bottom: calc(-1 * var(--space-48)); }
+	.mliwl-ph-art img { width: 260px; max-height: none; }
+	.mliwl-ph-card { position: relative; margin-bottom: 0; }
+	.mliwl-ph-card .mliwl-btn { padding-inline: var(--space-12); gap: var(--space-8); letter-spacing: 0.02em; font-size: var(--font-size-body-sm); }
 }

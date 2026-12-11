@@ -91,19 +91,24 @@
 
 <main id="main">
 
-<!-- ========== Hero (Figma: For Parents / Hero) ========== -->
-<section class="mliwl-hero mliwl-page-hero mliwl-bg-help mliwl-zip mliwl-on-dark" aria-labelledby="hero-title">
-  <div class="mliwl-hero-row">
-    <div class="mliwl-hero-copy">
-      <p class="text-eyebrow mliwl-eyebrow">For parents &amp; caregivers</p>
-      <h1 id="hero-title" class="text-display">Start the conversation</h1>
-      <p class="text-body-large">Watch a story with your teen, then use its free playbook to talk about what you saw — what to ask, what to listen for, and when to get help.</p>
-      <div class="mliwl-actions">
-        <a class="mliwl-btn mliwl-btn-accent" href="#playbooks"><svg aria-hidden="true"><use href="#i-book"/></svg>Find your playbook</a>
-        <a class="mliwl-btn mliwl-btn-outline-inverse" href="#warning-signs">Worried right now?<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<!-- ========== Hero (canvas: For Parents hero 2, what's on your mind in the story's color) ========== -->
+<section class="mliwl-band mliwl-parents-hero" data-story="amie" aria-labelledby="hero-title">
+  <div class="mliwl-inner">
+    <div class="mliwl-ph-text">
+      <p class="text-eyebrow">For parents &amp; caregivers</p>
+      <h1 id="hero-title" class="text-heading-h1">Start the conversation</h1>
+      <p class="text-body-large">Watch a story with your teen, then use its free playbook to talk about what you saw: what to ask, what to listen for, and when to get help.</p>
+      <div class="mliwl-ph-topics" hidden>
+        <p class="text-eyebrow" id="ph-topics-label">What’s on your mind?</p>
+        <div class="mliwl-guide-chips" role="group" aria-labelledby="ph-topics-label" id="ph-topics"></div>
       </div>
+      <a class="mliwl-ph-link" href="#warning-signs">Worried right now? See the warning signs</a>
     </div>
-    <img class="mliwl-hero-art mliwl-hero-art-sm" src="assets/img/group-logo.webp" width="1280" height="721" alt="">
+    <div class="mliwl-ph-art" aria-hidden="true"><img id="ph-art" src="assets/img/character-amie.webp" width="477" height="792" alt=""></div>
+    <div class="mliwl-ph-card" id="ph-card" aria-live="polite">
+      <p class="text-body-default">Every story has free video playbooks for parents, made with ParentGuidance.org therapists.</p>
+      <a class="mliwl-btn mliwl-btn-primary" href="#playbooks"><svg aria-hidden="true"><use href="#i-book"/></svg>Find your playbook</a>
+    </div>
   </div>
 </section>
 
