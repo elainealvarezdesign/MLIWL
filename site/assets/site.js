@@ -132,27 +132,39 @@
 		renderHero(0);
 	}
 
-	// ---- Playbooks by story (For parents). The section takes the chosen story's color; the card lists its playbooks
-	// and Moments, which play in the video dialog. #playbook-<slug> in the URL picks that story. Canvas: option 2C. ----
+	// ---- Pick the story you watched (For parents). A row of character faces picks the story; the section takes that
+	// story's color and shows its Moments (blue card) and playbooks (red card), which play in the video dialog.
+	// #playbook-<slug> in the URL picks that story. Opens on Dante. Canvas: For Parents stories 2, cleaned up. ----
 	var guide = document.querySelector('.mliwl-story-guide');
 	if (guide) {
 		var slugOf = function (s) { return s.slug || s.name.toLowerCase(); };
+		// Where each face sits in its circle, as % of the circle: left, top, image height (head and shoulders).
+		var faces = { amie: [-26, -14, 258], kyle: [-57, -14, 258], dante: [-28, -8, 240], danny: [-33, -16, 210],
+			emily: [-49, -14, 224], kaia: [-58, -12, 240], vince: [-40, -14, 258], raquelle: [-11, 0, 120] };
 		var chipsEl = document.getElementById('guide-chips');
 		chipsEl.innerHTML = stories.map(function (s) {
-			return '<button type="button" class="mliwl-guide-chip" data-guide-story="' + slugOf(s) + '" aria-pressed="false">' + s.name + '</button>';
+			var slug = slugOf(s), f = faces[slug];
+			return '<button type="button" class="mliwl-pick-tab" data-guide-story="' + slug + '" aria-pressed="false">' +
+				'<span class="mliwl-pick-face"><img src="assets/img/character-' + slug + '.webp" alt="" loading="lazy" style="left:' + f[0] + '%;top:' + f[1] + '%;height:' + f[2] + '%"></span>' +
+				'<span class="mliwl-pick-name">' + s.name + '</span></button>';
 		}).join('');
+		var listOnly = function (items, label, title) { return videoList(items, label, title).replace(/^<p[^>]*>[^<]*<\/p>/, ''); };
 		var renderGuide = function (slug) {
 			var s = stories.filter(function (x) { return slugOf(x) === slug; })[0];
 			var g = guidance[slug];
 			var title = s.title ? '“' + s.title + '”' : (s.name + '’s story');
 			guide.setAttribute('data-story', slug);
 			chipsEl.querySelectorAll('[data-guide-story]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-guide-story') === slug ? 'true' : 'false'); });
-			document.getElementById('playbooks-title').textContent = title;
+			document.getElementById('guide-topic').textContent = s.topic;
+			document.getElementById('guide-title').textContent = title;
 			document.getElementById('guide-desc').textContent = s.desc;
-			document.getElementById('guide-meta').textContent = g.p.length + ' playbooks' + (g.m.length ? ' · ' + g.m.length + ' Moments' : '') + ' · Video · ParentGuidance.org';
-			document.getElementById('guide-actions').innerHTML = '<a class="mliwl-btn mliwl-btn-outline-inverse" href="story-' + slug + '.html"><svg aria-hidden="true"><use href="#i-play"/></svg>' + (s.watch || ('Watch ' + s.name + '’s story')) + '</a>';
-			document.getElementById('guide-art').src = 'assets/img/character-' + slug + '.webp';
-			document.getElementById('guide-videos').innerHTML = videoList(g.p, 'Playbooks', title) + videoList(g.m, 'Moments', title);
+			document.getElementById('guide-meta').textContent = g.p.length + ' playbooks' + (g.m.length ? ' · ' + g.m.length + ' Moments' : '') + ' · free video · ParentGuidance.org';
+			document.getElementById('guide-actions').innerHTML = '<a class="mliwl-btn mliwl-pick-btn" href="story-' + slug + '.html"><svg aria-hidden="true"><use href="#i-play"/></svg>' + (s.watch || ('Watch ' + s.name + '’s story')) + '</a>';
+			document.getElementById('guide-m-count').textContent = g.m.length ? g.m.length + ' videos' : 'Coming soon';
+			document.getElementById('guide-p-count').textContent = g.p.length + ' videos';
+			document.getElementById('guide-moments').innerHTML = g.m.length ? listOnly(g.m, 'Moments', title) :
+				'<p class="text-body-small mliwl-pick-empty">This story has no Moments yet. Start with the playbooks.</p>';
+			document.getElementById('guide-playbooks').innerHTML = listOnly(g.p, 'Playbooks', title);
 		};
 		var fromHash = function (scroll) {
 			var m = /^#playbook-([a-z]+)$/.exec(location.hash);
@@ -166,8 +178,8 @@
 			if (b) renderGuide(b.getAttribute('data-guide-story'));
 		});
 		window.addEventListener('hashchange', function () { fromHash(true); });
-		guide.querySelector('.mliwl-guide-pick').hidden = false;
-		if (!fromHash(true)) renderGuide('amie');
+		chipsEl.hidden = false;
+		if (!fromHash(true)) renderGuide('dante');
 	}
 
 	// ---- For parents & educators (Home). Pick a role and a story: the steps and button follow the role, and the

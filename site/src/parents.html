@@ -64,25 +64,31 @@
   </div>
 </section>
 
-<!-- ========== Playbooks by story (canvas option 2C: the story sets the color) ========== -->
-<section id="playbooks" class="mliwl-band mliwl-story-guide" data-story="amie" aria-labelledby="playbooks-title">
+<!-- ========== Pick the story you watched (canvas: For Parents stories 2, cleaned up) ========== -->
+<section id="playbooks" class="mliwl-band mliwl-story-guide" data-story="dante" aria-labelledby="playbooks-title">
   <div class="mliwl-inner">
-    <div class="mliwl-guide-main">
-      <div class="mliwl-guide-text">
-        <p class="text-eyebrow">Pick the story you watched</p>
-        <h2 id="playbooks-title" class="text-heading-h1">Parent playbooks for every story</h2>
-        <p class="text-body-default" id="guide-desc">Each story has short how-to videos for parents, and Moments to watch with your teen.</p>
-        <p class="text-caption" id="guide-meta">8 stories · Video · ParentGuidance.org</p>
-        <div class="mliwl-actions" id="guide-actions"><a class="mliwl-btn mliwl-btn-outline-inverse" href="watch.html"><svg aria-hidden="true"><use href="#i-play"/></svg>Watch the stories</a></div>
-      </div>
-      <div class="mliwl-guide-art" aria-hidden="true"><img id="guide-art" src="assets/img/character-amie.webp" width="477" height="792" alt="" loading="lazy"></div>
-      <div class="mliwl-guide-card" id="guide-videos" aria-live="polite">
-        <p class="text-body-default">Playbooks and Moments for each story are free at <a href="https://parentguidance.org">ParentGuidance.org</a>.</p>
-      </div>
+    <div class="mliwl-pick-head">
+      <h2 id="playbooks-title" class="text-eyebrow">Pick the story you watched</h2>
+      <div class="mliwl-pick-tabs" role="group" aria-labelledby="playbooks-title" id="guide-chips" hidden></div>
     </div>
-    <div class="mliwl-guide-pick" hidden>
-      <p class="text-eyebrow" id="guide-pick-label">Choose a story</p>
-      <div class="mliwl-guide-chips" role="group" aria-labelledby="guide-pick-label" id="guide-chips"></div>
+    <div class="mliwl-pick-main" aria-live="polite">
+      <div class="mliwl-pick-text">
+        <p class="text-eyebrow" id="guide-topic">Free videos for parents</p>
+        <h3 class="text-heading-h1" id="guide-title">Playbooks for every story</h3>
+        <p class="text-body-default" id="guide-desc">Each story has short how-to videos for parents, and Moments to watch with your teen.</p>
+        <p class="text-caption" id="guide-meta">8 stories · free video · ParentGuidance.org</p>
+        <div class="mliwl-actions" id="guide-actions"><a class="mliwl-btn mliwl-pick-btn" href="watch.html"><svg aria-hidden="true"><use href="#i-play"/></svg>Watch the stories</a></div>
+      </div>
+      <div class="mliwl-pick-card mliwl-pick-moments">
+        <div class="mliwl-pick-card-head"><p class="text-eyebrow">Moments · for your teen</p><p class="text-caption" id="guide-m-count"></p></div>
+        <p class="text-body-small">Short messages to watch together.</p>
+        <div id="guide-moments"><p class="text-body-small">Free at <a href="https://parentguidance.org">ParentGuidance.org</a>.</p></div>
+      </div>
+      <div class="mliwl-pick-card mliwl-pick-playbooks">
+        <div class="mliwl-pick-card-head"><p class="text-eyebrow">Playbooks · for you</p><p class="text-caption" id="guide-p-count"></p></div>
+        <p class="text-body-small">How to talk about what you saw.</p>
+        <div id="guide-playbooks"><p class="text-body-small">Free at <a href="https://parentguidance.org">ParentGuidance.org</a>.</p></div>
+      </div>
     </div>
   </div>
 </section>
