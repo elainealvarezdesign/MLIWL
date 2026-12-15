@@ -98,7 +98,7 @@
 		}).join('') + '</ul>';
 	}
 	// ---- For Parents hero: pick a worry, the hero takes that story's color and shows three of its playbooks. The button
-	// jumps to #playbook-<slug>, which opens that story in the playbooks section below. Canvas: For Parents hero 2. ----
+	// jumps to #playbook-<slug>, which opens that story in the playbooks section below. Canvas: For Parents hero 3 (faces). ----
 	var ph = document.querySelector('.mliwl-parents-hero');
 	if (ph) {
 		var phTopics = [['Suicide', 'amie'], ['Bullying', 'raquelle'], ['Substance use', 'kyle'], ['LGBTQ+', 'dante'], ['Trauma', 'danny'], ['Abuse', 'emily'], ['Body image', 'vince']];
@@ -106,13 +106,25 @@
 		phChips.innerHTML = phTopics.map(function (t, i) {
 			return '<button type="button" class="mliwl-guide-chip" data-ph-topic="' + i + '" aria-pressed="false">' + t[0] + '</button>';
 		}).join('');
+		// Same crops as the story picker faces: left, top, height of the image as % of the circle.
+		var phCrop = { amie: [-26, -14, 258], kyle: [-57, -14, 258], dante: [-28, -8, 240], danny: [-33, -16, 210],
+			emily: [-49, -14, 224], vince: [-40, -14, 258], raquelle: [-11, 0, 120] };
+		var phFace = function (slug, cls, style, topic) {
+			var f = phCrop[slug];
+			return '<span class="' + cls + '" style="' + style + '"' + (topic >= 0 ? ' data-ph-topic="' + topic + '"' : '') + '><img src="assets/img/character-' + slug +
+				'.webp" alt="" style="left:' + f[0] + '%;top:' + f[1] + '%;height:' + f[2] + '%"></span>';
+		};
 		var renderHero = function (i) {
 			var t = phTopics[i], slug = t[1], g = guidance[slug];
 			var s = stories.filter(function (x) { return (x.slug || x.name.toLowerCase()) === slug; })[0];
 			var title = s.title ? '“' + s.title + '”' : (s.name + '’s story');
 			ph.setAttribute('data-story', slug);
 			phChips.querySelectorAll('[data-ph-topic]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-ph-topic') === String(i) ? 'true' : 'false'); });
-			document.getElementById('ph-art').src = 'assets/img/character-' + slug + '.webp';
+			var others = phTopics.map(function (x, k) { return [x[1], k]; }).filter(function (x) { return x[0] !== slug; });
+			document.getElementById('ph-faces').innerHTML = phFace(slug, 'mliwl-ph-face mliwl-ph-face-main', '', -1) + others.map(function (o, k) {
+				var a = (-90 + k * 360 / others.length) * Math.PI / 180;
+				return phFace(o[0], 'mliwl-ph-face mliwl-ph-face-ring', '--cx:' + Math.cos(a).toFixed(3) + ';--cy:' + Math.sin(a).toFixed(3) + ';', o[1]);
+			}).join('');
 			document.getElementById('ph-card').innerHTML =
 				'<p class="text-eyebrow mliwl-ph-label">' + t[0] + ' · ' + title + '</p>' +
 				videoList(g.p.slice(0, 3), 'Playbooks', title).replace(/^<p[^>]*>Playbooks<\/p>/, '') +
@@ -122,6 +134,10 @@
 		phChips.addEventListener('click', function (e) {
 			var b = e.target.closest && e.target.closest('[data-ph-topic]');
 			if (b) renderHero(+b.getAttribute('data-ph-topic'));
+		});
+		document.getElementById('ph-faces').addEventListener('click', function (e) {
+			var f = e.target.closest && e.target.closest('[data-ph-topic]');
+			if (f) renderHero(+f.getAttribute('data-ph-topic'));
 		});
 		// Same story picked twice: the hash doesn't change, so nudge the playbooks section ourselves.
 		document.getElementById('ph-card').addEventListener('click', function (e) {
