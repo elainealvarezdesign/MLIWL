@@ -846,28 +846,35 @@ img.mliwl-person-photo { display: block; object-fit: cover; }
 	.mliwl-guide-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* ---------- For Parents hero (canvas: For Parents hero 2). Shares the story colors with .mliwl-story-guide. ---------- */
+/* ---------- For Parents hero (canvas: For Parents hero 3, faces). Shares the story colors with .mliwl-story-guide. ---------- */
 .mliwl-parents-hero { padding-bottom: 0; }
-.mliwl-parents-hero > .mliwl-inner { display: grid; grid-template-columns: minmax(0, 1fr) 260px minmax(0, 380px); gap: var(--space-32); align-items: stretch; }
+.mliwl-parents-hero > .mliwl-inner { display: grid; grid-template-columns: minmax(0, 1fr) 320px minmax(0, 380px); gap: var(--space-32); align-items: stretch; }
 .mliwl-ph-text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-20); padding-bottom: var(--layout-section-y); }
 .mliwl-parents-hero .mliwl-ph-text > *, .mliwl-parents-hero .mliwl-ph-text .text-eyebrow { color: var(--color-text-inverse); }
 .mliwl-ph-topics { display: flex; flex-direction: column; gap: var(--space-12); }
 .mliwl-ph-link { color: var(--color-text-inverse); font-weight: var(--font-weight-bold); text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
-.mliwl-ph-art { position: relative; min-width: 0; display: flex; align-items: flex-end; justify-content: center; }
-.mliwl-ph-art img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; object-position: bottom; }
+.mliwl-ph-art { position: relative; min-width: 0; display: flex; align-items: center; justify-content: center; padding-bottom: var(--layout-section-y); }
+/* Story faces: the picked story big in the middle, the other six in a ring (sizes as % of the square). */
+.mliwl-ph-faces { --ph-big: 62.5%; --ph-small: 20%; --ph-r: 47.5%; position: relative; width: 100%; aspect-ratio: 1; }
+.mliwl-ph-face { position: absolute; display: block; border-radius: var(--radius-full); overflow: hidden; background: rgb(255 255 255 / .18); }
+.mliwl-ph-face img { position: absolute; width: auto; max-width: none; }
+.mliwl-ph-face-main { width: var(--ph-big); height: var(--ph-big); left: calc(50% - var(--ph-big) / 2); top: calc(50% - var(--ph-big) / 2); box-shadow: 0 0 0 6px var(--color-white); }
+.mliwl-ph-face-ring { width: var(--ph-small); height: var(--ph-small); left: calc(50% + var(--cx) * var(--ph-r) - var(--ph-small) / 2); top: calc(50% + var(--cy) * var(--ph-r) - var(--ph-small) / 2); cursor: pointer; transition: transform .2s ease; }
+.mliwl-ph-face-ring:hover { transform: scale(1.08); }
 .mliwl-ph-card { align-self: center; margin-bottom: var(--layout-section-y); display: flex; flex-direction: column; align-items: stretch; gap: var(--space-8); padding: var(--space-24); border-radius: var(--radius-xl); background: var(--color-bg-surface); color: var(--color-text-primary); }
 .mliwl-ph-card .text-eyebrow, .mliwl-ph-card p { color: var(--color-text-secondary); margin: 0; }
 .mliwl-ph-card .mliwl-btn { margin-top: var(--space-8); justify-content: center; }
 @media (max-width: 1023px) {
 	.mliwl-parents-hero > .mliwl-inner { grid-template-columns: 220px minmax(0, 1fr); align-items: end; }
 	.mliwl-ph-text { grid-column: 1 / -1; padding-bottom: 0; }
-	.mliwl-ph-art img { max-height: 380px; }
+	.mliwl-ph-art { padding-bottom: var(--space-48); }
 }
 @media (max-width: 767px) {
 	.mliwl-parents-hero { padding-bottom: var(--layout-section-y); }
 	.mliwl-parents-hero > .mliwl-inner { grid-template-columns: minmax(0, 1fr); gap: var(--space-24); }
-	.mliwl-ph-art { height: 220px; overflow: hidden; align-items: flex-start; margin-bottom: calc(-1 * var(--space-48)); }
-	.mliwl-ph-art img { width: 260px; max-height: none; }
+	.mliwl-ph-art { padding-bottom: 0; }
+	.mliwl-ph-faces { --ph-big: 50%; --ph-small: 18%; --ph-r: 39%; width: min(310px, 100%); }
+	.mliwl-ph-face-main { box-shadow: 0 0 0 5px var(--color-white); }
 	.mliwl-ph-card { position: relative; margin-bottom: 0; }
 	.mliwl-ph-card .mliwl-btn { padding-inline: var(--space-12); gap: var(--space-8); letter-spacing: 0.02em; font-size: var(--font-size-body-sm); }
 }
