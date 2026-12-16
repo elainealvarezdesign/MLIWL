@@ -268,6 +268,47 @@
 	.mliwl-language-list > li { flex: 1 1 calc(50% - 8px); }
 }
 
+/* Watch hero: the eight characters as a cast line-up (canvas: Watch-Hero-1-Cast-lineup).
+   Sizes are in cqw of the line-up's own width, so the group scales as one picture. */
+.mliwl-watch-hero { position: relative; overflow: hidden; }
+.mliwl-watch-hero .mliwl-hero-row { grid-template-columns: minmax(0, 528px) minmax(0, 1fr); align-items: end; }
+.mliwl-watch-hero .mliwl-hero-copy { align-self: center; }
+.mliwl-lineup { --hb: 51.3cqw; --hf: 53.8cqw; --ob: -10.9cqw; --of: -13.7cqw; --lift: -29.6cqw; container-type: inline-size; align-self: end; margin-right: calc(-1 * var(--layout-gutter)); }
+.mliwl-lineup-row { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; align-items: flex-end; }
+.mliwl-lineup-front { position: relative; z-index: 2; margin-top: var(--lift); }
+.mliwl-lineup-item { position: relative; flex: none; }
+.mliwl-lineup-back .mliwl-lineup-item + .mliwl-lineup-item { margin-left: var(--ob); }
+.mliwl-lineup-front .mliwl-lineup-item + .mliwl-lineup-item { margin-left: var(--of); }
+.mliwl-lineup-item a { position: relative; display: block; text-decoration: none; transition: transform .2s ease; }
+.mliwl-lineup-item img { display: block; width: auto; height: var(--hf); filter: drop-shadow(0 10px 16px rgb(0 0 0 / .35)); transition: filter .2s ease; }
+.mliwl-lineup-back img { height: var(--hb); filter: drop-shadow(0 10px 16px rgb(0 0 0 / .35)) brightness(.8) saturate(.9); }
+.mliwl-lineup-raquelle img { height: calc(var(--hf) * .8); }
+.mliwl-lineup-front .mliwl-lineup-emily { z-index: 1; }
+.mliwl-lineup-front .mliwl-lineup-danny { z-index: 2; }
+.mliwl-lineup-front .mliwl-lineup-amie { z-index: 3; }
+.mliwl-lineup-front .mliwl-lineup-raquelle { z-index: 4; }
+.mliwl-lineup-chip { position: absolute; left: 50%; bottom: 15%; transform: translate(-50%, 8px); display: flex; flex-direction: column; align-items: center; padding: var(--space-8) 14px; border-radius: var(--radius-ml); background: var(--color-bg-surface); color: var(--color-text-primary); box-shadow: 0 6px 18px rgb(0 0 0 / .3); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+.mliwl-lineup-name { font-size: 14px; font-weight: var(--font-weight-black); letter-spacing: .04em; text-transform: uppercase; }
+.mliwl-lineup-topic { font-size: 12px; font-weight: 600; color: var(--color-text-secondary); }
+.mliwl-lineup-item:hover, .mliwl-lineup-item:focus-within { z-index: 9; }
+.mliwl-lineup-item a:hover, .mliwl-lineup-item a:focus-visible { transform: translateY(-1.5cqw); }
+.mliwl-lineup-item a:hover img, .mliwl-lineup-item a:focus-visible img { filter: drop-shadow(0 10px 16px rgb(0 0 0 / .35)) brightness(1.04); }
+.mliwl-lineup-item a:hover .mliwl-lineup-chip, .mliwl-lineup-item a:focus-visible .mliwl-lineup-chip { opacity: 1; transform: translate(-50%, 0); }
+.mliwl-lineup-item a:focus-visible { outline: none; }
+.mliwl-lineup-item a:focus-visible .mliwl-lineup-chip { box-shadow: var(--focus-ring); }
+.mliwl-watch-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: linear-gradient(to top, rgb(40 14 46 / .55), rgb(40 14 46 / 0)); pointer-events: none; z-index: 3; }
+@media (max-width: 1023px) {
+	.mliwl-watch-hero .mliwl-hero-row { grid-template-columns: minmax(0, 1fr); }
+	.mliwl-lineup { width: 100%; max-width: 704px; justify-self: center; margin-right: 0; }
+}
+@media (max-width: 767px) {
+	.mliwl-lineup { --hb: 44.9cqw; --hf: 51.3cqw; --ob: -8.7cqw; --of: -16.9cqw; --lift: -31.8cqw; width: auto; max-width: none; justify-self: stretch; margin-inline: calc(-1 * var(--layout-gutter)); }
+	.mliwl-lineup-chip { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.mliwl-lineup-item a, .mliwl-lineup-chip, .mliwl-lineup-item img { transition: none; }
+}
+
 /* ---------- For parents page ---------------------------------------------- */
 .mliwl-bg-inverse { background-color: var(--color-bg-inverse); color: var(--color-text-inverse); }
 .mliwl-page-hero .mliwl-hero-art-sm { max-width: 512px; }
