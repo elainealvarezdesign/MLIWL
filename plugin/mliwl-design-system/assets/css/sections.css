@@ -250,13 +250,36 @@
 /* Cards on a white band get an outline */
 .mliwl-band:not([class*="mliwl-bg-"]) .mliwl-story-card { border: 1px solid var(--color-border-default); }
 .mliwl-card-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.mliwl-band > .mliwl-inner.mliwl-languages-band { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
-.mliwl-language-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-16); }
+/* Watch in your language: decorative greeting bubbles beside the title and a 2x2 grid of language buttons */
+.mliwl-band > .mliwl-inner.mliwl-languages-band { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: var(--space-48); align-items: center; }
+.mliwl-languages-content { display: flex; flex-direction: column; gap: var(--space-32); }
+.mliwl-language-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-12); max-width: 520px; }
+.mliwl-language-list .mliwl-btn { width: 100%; padding-inline: var(--space-16); }
+.mliwl-language-list .mliwl-btn svg { flex: none; }
+.mliwl-lang-bubbles { position: relative; container-type: inline-size; aspect-ratio: 4 / 3; }
+.mliwl-lang-bubble { position: absolute; left: var(--x); top: var(--y); padding: .38em .62em; border-radius: .5em .5em .5em 4px; background: var(--bubble); color: var(--color-text-inverse); font-family: var(--font-family-base); font-size: 10cqw; font-weight: var(--font-weight-black); line-height: 1.1; white-space: nowrap; box-shadow: 0 14px 30px rgba(24, 26, 29, .22); transform: rotate(var(--r)); }
+.mliwl-lang-bubble-es { --x: 1.8%; --y: 10.7%; --r: -5deg; --bubble: var(--color-danny-500); border-radius: .5em .5em 4px .5em; }
+.mliwl-lang-bubble-pt { --x: 53.6%; --y: 0%; --r: 4deg; --bubble: var(--color-kyle-700); }
+.mliwl-lang-bubble-ja { --x: 0%; --y: 53.6%; --r: 3deg; --bubble: var(--color-amie-700); font-size: 7.9cqw; border-radius: .5em .5em 4px .5em; }
+.mliwl-lang-bubble-zh { --x: 58.9%; --y: 48.8%; --r: -4deg; --bubble: var(--color-gold-700); }
+.mliwl-lang-dot { position: absolute; border-radius: 50%; background: rgba(24, 26, 29, .12); }
+.mliwl-lang-dot-1 { left: 44.6%; top: 36.9%; width: 3.2cqw; height: 3.2cqw; }
+.mliwl-lang-dot-2 { left: 50%; top: 44%; width: 1.8cqw; height: 1.8cqw; }
+.mliwl-lang-dot-3 { left: 35.7%; top: 86.9%; width: 2.5cqw; height: 2.5cqw; }
+.mliwl-lang-dot-4 { left: 83.9%; top: 89.3%; width: 3.9cqw; height: 3.9cqw; }
 @media (max-width: 1023px) {
 	.mliwl-filter-bar { flex-direction: column; align-items: stretch; }
 	.mliwl-filter-bar .mliwl-field { flex: none; max-width: 320px; }
 	.mliwl-page-hero .mliwl-hero-copy { padding-block: 0; }
-	.mliwl-band > .mliwl-inner.mliwl-languages-band { grid-template-columns: minmax(0, 1fr); }
+	.mliwl-band > .mliwl-inner.mliwl-languages-band { grid-template-columns: minmax(0, 1fr); gap: var(--space-32); }
+	/* Bubbles sit above the title in a wider, shorter row */
+	.mliwl-lang-bubbles { width: 100%; max-width: 520px; aspect-ratio: 2 / 1; }
+	.mliwl-lang-bubble { font-size: 8.5cqw; }
+	.mliwl-lang-bubble-es { --x: 0%; --y: 17%; }
+	.mliwl-lang-bubble-pt { --x: 48%; --y: 0%; }
+	.mliwl-lang-bubble-ja { --x: 0%; --y: 63%; font-size: 6.5cqw; }
+	.mliwl-lang-bubble-zh { --x: 56%; --y: 58%; }
+	.mliwl-lang-dot { display: none; }
 }
 @media (max-width: 767px) {
 	/* Watch lists every story, so cards stack instead of scrolling sideways */
@@ -264,8 +287,11 @@
 	.mliwl-filter-bar .mliwl-field { max-width: none; }
 	.mliwl-content-note { flex-direction: column; align-items: flex-start; padding: var(--space-16); }
 	.mliwl-card-grid-2 { grid-template-columns: minmax(0, 1fr); }
-	.mliwl-language-list .mliwl-btn { width: 100%; }
-	.mliwl-language-list > li { flex: 1 1 calc(50% - 8px); }
+	.mliwl-language-list { max-width: none; }
+	.mliwl-language-list .mliwl-btn { padding-inline: var(--space-12); }
+}
+@media (max-width: 359px) {
+	.mliwl-language-list { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Watch hero: the eight characters as a cast line-up (canvas: Watch-Hero-1-Cast-lineup).
