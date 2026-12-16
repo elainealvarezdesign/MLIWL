@@ -282,6 +282,9 @@
 .mliwl-lineup-item a { position: relative; display: block; text-decoration: none; transition: transform .2s ease; }
 .mliwl-lineup-item img { display: block; width: auto; height: var(--hf); filter: drop-shadow(0 10px 16px rgb(0 0 0 / .35)); transition: filter .2s ease; }
 .mliwl-lineup-back img { height: var(--hb); filter: drop-shadow(0 10px 16px rgb(0 0 0 / .35)) brightness(.8) saturate(.9); }
+/* Back row sits a little left so the front row covers it, and fades out at the bottom so no hard image edge shows */
+.mliwl-lineup-back { transform: translateX(-3cqw); }
+.mliwl-lineup-back img { -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 98%); mask-image: linear-gradient(to bottom, #000 78%, transparent 98%); }
 .mliwl-lineup-raquelle img { height: calc(var(--hf) * .8); }
 .mliwl-lineup-front .mliwl-lineup-emily { z-index: 1; }
 .mliwl-lineup-front .mliwl-lineup-danny { z-index: 2; }
