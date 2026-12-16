@@ -283,7 +283,10 @@
 .mliwl-lineup-item img { display: block; width: auto; height: var(--hf); filter: drop-shadow(0 10px 16px rgb(0 0 0 / .35)); transition: filter .2s ease; }
 .mliwl-lineup-back img { height: var(--hb); filter: drop-shadow(0 10px 16px rgb(0 0 0 / .35)) brightness(.8) saturate(.9); }
 /* Back row sits a little left so the front row covers it, and fades out at the bottom so no hard image edge shows */
-.mliwl-lineup-back { transform: translateX(-3cqw); }
+.mliwl-lineup-back { position: relative; z-index: 1; transform: translateX(-3cqw); }
+/* A back-row figure stays behind the front row on hover or focus; its chip sits above the head so the front row can't hide it */
+.mliwl-lineup-back .mliwl-lineup-chip { bottom: auto; top: 0; transform: translate(-50%, calc(-100% + 8px)); }
+.mliwl-lineup-back .mliwl-lineup-item a:hover .mliwl-lineup-chip, .mliwl-lineup-back .mliwl-lineup-item a:focus-visible .mliwl-lineup-chip { transform: translate(-50%, calc(-100% - 4px)); }
 .mliwl-lineup-back img { -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 98%); mask-image: linear-gradient(to bottom, #000 78%, transparent 98%); }
 .mliwl-lineup-raquelle img { height: calc(var(--hf) * .8); }
 .mliwl-lineup-front .mliwl-lineup-emily { z-index: 1; }
