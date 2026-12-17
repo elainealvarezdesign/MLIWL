@@ -454,6 +454,44 @@
 .mliwl-hero-boxed .mliwl-hero-row { align-items: center; }
 .mliwl-hero-boxed .mliwl-hero-copy { padding-block: 0; }
 .mliwl-hero-art-card { border-radius: var(--radius-xl); }
+/* Educators hero: brand blue, a story on a classroom screen and the three steps of one class period */
+.mliwl-edu-hero { background-color: var(--color-kyle-700); }
+.mliwl-class-period { position: relative; padding-bottom: 120px; }
+.mliwl-class-screen { position: relative; display: block; aspect-ratio: 16 / 9; border: 10px solid var(--color-ink-900); border-radius: var(--radius-xl); overflow: hidden; background: var(--color-ink-900); box-shadow: 0 24px 50px rgba(0, 0, 0, .35); color: var(--color-text-inverse); text-decoration: none; }
+.mliwl-class-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.mliwl-class-screen:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.mliwl-class-play { position: absolute; left: 24%; top: 46%; display: grid; place-items: center; width: 84px; height: 84px; border-radius: var(--radius-full); background: rgba(255, 255, 255, .95); color: var(--color-kyle-700); transform: translate(-50%, -50%); transition: transform .15s ease; }
+.mliwl-class-play svg { width: 34px; height: 34px; fill: currentColor; }
+.mliwl-class-screen:hover .mliwl-class-play, .mliwl-class-screen:focus-visible .mliwl-class-play { transform: translate(-50%, -50%) scale(1.08); }
+.mliwl-class-label { position: absolute; left: 12px; bottom: 12px; padding: 6px 12px; border-radius: var(--radius-full); background: rgba(24, 26, 29, .8); font-size: 12px; font-weight: var(--font-weight-extrabold); letter-spacing: .06em; text-transform: uppercase; }
+.mliwl-class-steps { position: absolute; right: -24px; bottom: 0; width: 340px; padding: 22px 26px; border-radius: var(--radius-xl); background: var(--color-bg-surface); color: var(--color-text-primary); box-shadow: 0 20px 40px rgba(0, 0, 0, .28); }
+.mliwl-edu-hero .mliwl-class-steps .mliwl-eyebrow { margin: 0 0 4px; color: var(--color-text-brand); }
+.mliwl-class-steps ol { list-style: none; margin: 0; padding: 0; }
+.mliwl-class-steps li { display: flex; align-items: center; gap: 14px; padding: 12px 0; }
+.mliwl-class-steps li + li { border-top: 1px solid var(--color-border-default); }
+.mliwl-class-steps li > span:last-child { display: flex; flex-direction: column; }
+.mliwl-class-steps b { font-size: 17px; font-weight: var(--font-weight-extrabold); }
+.mliwl-class-steps li > span:last-child > span { font-size: var(--font-size-body-sm); color: var(--color-text-secondary); }
+.mliwl-class-num { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-full); color: var(--color-text-inverse); font-weight: var(--font-weight-black); }
+.mliwl-class-steps li:nth-child(1) .mliwl-class-num { background: var(--color-kyle-700); }
+.mliwl-class-steps li:nth-child(2) .mliwl-class-num { background: var(--color-amie-700); }
+.mliwl-class-steps li:nth-child(3) .mliwl-class-num { background: var(--color-danny-500); }
+/* Below 1280 the steps card sits under the screen instead of overlapping it */
+@media (max-width: 1279px) {
+	.mliwl-class-period { display: flex; flex-direction: column; gap: var(--space-16); padding-bottom: 0; }
+	.mliwl-class-steps { position: static; width: auto; }
+}
+@media (max-width: 1023px) { .mliwl-class-period { width: 100%; max-width: 600px; justify-self: center; } }
+@media (max-width: 767px) {
+	.mliwl-class-screen { border-width: 6px; border-radius: var(--radius-ml); }
+	.mliwl-class-play { width: 60px; height: 60px; }
+	.mliwl-class-play svg { width: 26px; height: 26px; }
+	.mliwl-class-steps { padding: 16px 18px; }
+	.mliwl-class-steps li { padding: 10px 0; }
+	.mliwl-class-steps b { font-size: 15px; }
+	.mliwl-class-num { width: 30px; height: 30px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .mliwl-class-play { transition: none; } }
 /* Numbered steps */
 .mliwl-steps { list-style: none; }
 .mliwl-step { display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-32); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl); background: var(--color-bg-surface); }
