@@ -493,8 +493,29 @@
 }
 @media (prefers-reduced-motion: reduce) { .mliwl-class-play { transition: none; } }
 /* Numbered steps */
-.mliwl-steps { list-style: none; }
-.mliwl-step { display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-32); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl); background: var(--color-bg-surface); }
+/* How it works: three steps joined by a dashed path (Figma: Path Step) */
+.mliwl-path-band .mliwl-section-header { align-items: center; text-align: center; margin-inline: auto; }
+.mliwl-path { --path-circle: 80px; --path-ring: 8px; position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-48); }
+.mliwl-path::before { content: ""; position: absolute; top: calc(var(--path-circle) / 2 - 1.5px); left: calc(100% / 6); right: calc(100% / 6); height: 3px; background: repeating-linear-gradient(90deg, var(--color-border-default) 0 10px, transparent 10px 20px); }
+.mliwl-path-step { --path-color: var(--color-kyle-700); position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--space-24); text-align: center; }
+.mliwl-path-amie { --path-color: var(--color-amie-700); }
+.mliwl-path-danny { --path-color: var(--color-danny-500); }
+.mliwl-path-icon { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: var(--path-circle); height: var(--path-circle); border-radius: var(--radius-full); background: var(--path-color); color: var(--color-text-inverse); box-shadow: 0 0 0 var(--path-ring) var(--color-bg-page); }
+.mliwl-path-body { display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: 340px; }
+.mliwl-path-body > * { margin: 0; }
+.mliwl-path-label { color: var(--path-color); }
+.mliwl-path-tag { margin-top: 4px; padding: 6px 14px; border-radius: var(--radius-full); border: 1px solid color-mix(in srgb, var(--path-color) 35%, transparent); background: color-mix(in srgb, var(--path-color) 8%, transparent); color: var(--path-color); font-size: 13px; line-height: 18px; font-weight: var(--font-weight-extrabold); }
+/* Below 1024 the path runs down the left side */
+@media (max-width: 1023px) {
+	.mliwl-path-band .mliwl-section-header { align-items: flex-start; text-align: left; margin-inline: 0; }
+	.mliwl-path { --path-circle: 56px; --path-ring: 6px; grid-template-columns: 1fr; gap: 0; }
+	.mliwl-path::before { content: none; }
+	.mliwl-path-step:not(:last-child)::after { content: ""; position: absolute; top: calc(var(--path-circle) / 2); bottom: calc(var(--path-circle) / -2); left: calc(var(--path-circle) / 2 - 1.5px); width: 3px; background: repeating-linear-gradient(180deg, var(--color-border-default) 0 10px, transparent 10px 20px); }
+	.mliwl-path-step { flex-direction: row; align-items: flex-start; gap: 18px; padding-bottom: var(--space-32); text-align: left; }
+	.mliwl-path-step:last-child { padding-bottom: 0; }
+	.mliwl-path-body { align-items: flex-start; max-width: 560px; }
+	.mliwl-path-icon svg { width: 24px; height: 24px; }
+}
 .mliwl-step-number { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius-full); background: var(--color-bg-inverse); color: var(--color-text-inverse); font-weight: var(--font-weight-extrabold); font-size: var(--font-size-body-lg); }
 /* Safe-viewing tips */
 .mliwl-tips { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-16); }
@@ -504,7 +525,6 @@
 }
 @media (max-width: 767px) {
 	.mliwl-hero-boxed { padding-bottom: var(--space-48); }
-	.mliwl-step { padding: var(--space-24); }
 }
 
 /* ---------- About page ---------------------------------------------------- */
