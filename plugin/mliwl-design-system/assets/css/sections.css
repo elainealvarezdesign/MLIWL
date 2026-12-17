@@ -528,9 +528,24 @@
 	.mliwl-path-icon svg { width: 24px; height: 24px; }
 }
 .mliwl-step-number { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius-full); background: var(--color-bg-inverse); color: var(--color-text-inverse); font-weight: var(--font-weight-extrabold); font-size: var(--font-size-body-lg); }
-/* Safe-viewing tips */
-.mliwl-tips { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-16); }
-.mliwl-tips > li { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-24); border-radius: var(--radius-ml); background: var(--color-bg-subtle); }
+/* Safe viewing: two before-class tips plus a 988 callout (Figma: Safety Prep Row, Safety Callout) */
+.mliwl-band > .mliwl-inner.mliwl-signs:has(.mliwl-safety-plan) { align-items: center; }
+.mliwl-safety-plan { display: flex; flex-direction: column; gap: var(--space-12); }
+.mliwl-safety-plan :where(h3, h4, p) { margin: 0; }
+.mliwl-safety-label { color: var(--color-text-secondary); }
+.mliwl-safety-label:not(:first-child) { margin-top: var(--space-8); }
+.mliwl-safety-prep { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-12); }
+.mliwl-safety-prep li { display: flex; align-items: flex-start; gap: 18px; padding: 22px var(--space-24); border-radius: var(--radius-ml); background: var(--color-bg-subtle); }
+.mliwl-safety-prep li > div { display: flex; flex-direction: column; gap: var(--space-4); }
+.mliwl-safety-icon { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--color-kyle-700); color: var(--color-text-inverse); }
+.mliwl-safety-callout { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-12); padding: 28px var(--space-32); border-radius: var(--radius-xl); background-color: var(--color-danny-500); color: var(--color-text-inverse); }
+.mliwl-safety-callout-head { display: flex; align-items: center; gap: var(--space-12); }
+.mliwl-safety-callout-icon { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-full); background: rgba(255, 255, 255, .18); }
+.mliwl-safety-callout .mliwl-btn { margin-top: var(--space-4); }
+@media (max-width: 767px) {
+	.mliwl-safety-prep li { gap: 14px; padding: 18px; }
+	.mliwl-safety-callout { padding: 22px; border-radius: var(--radius-ml); }
+}
 @media (max-width: 1023px) {
 	.mliwl-hero-boxed .mliwl-hero-art-card { max-width: 576px; }
 }
