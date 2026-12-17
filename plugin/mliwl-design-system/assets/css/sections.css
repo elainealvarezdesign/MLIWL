@@ -504,7 +504,18 @@
 .mliwl-path-body { display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: 340px; }
 .mliwl-path-body > * { margin: 0; }
 .mliwl-path-label { color: var(--path-color); }
-.mliwl-path-tag { margin-top: 4px; padding: 6px 14px; border-radius: var(--radius-full); border: 1px solid color-mix(in srgb, var(--path-color) 35%, transparent); background: color-mix(in srgb, var(--path-color) 8%, transparent); color: var(--path-color); font-size: 13px; line-height: 18px; font-weight: var(--font-weight-extrabold); }
+.mliwl-path-tag { margin-block: 2px; padding: 6px 14px; border-radius: var(--radius-full); border: 1px solid color-mix(in srgb, var(--path-color) 35%, transparent); background: color-mix(in srgb, var(--path-color) 8%, transparent); color: var(--path-color); font-size: 13px; line-height: 18px; font-weight: var(--font-weight-extrabold); }
+/* Desktop: share rows across the three steps so titles, tags and text line up even when a title wraps */
+@media (min-width: 1024px) {
+	@supports (grid-template-rows: subgrid) {
+		.mliwl-path { row-gap: 0; }
+		.mliwl-path-step { display: grid; grid-row: span 5; grid-template-rows: subgrid; justify-items: center; align-items: start; gap: 10px; }
+		.mliwl-path-icon { margin-bottom: 14px; }
+		.mliwl-path-body { display: contents; }
+		.mliwl-path-body > * { max-width: 340px; }
+		.mliwl-path-body > h3 { align-self: end; }
+	}
+}
 /* Below 1024 the path runs down the left side */
 @media (max-width: 1023px) {
 	.mliwl-path-band .mliwl-section-header { align-items: flex-start; text-align: left; margin-inline: 0; }
