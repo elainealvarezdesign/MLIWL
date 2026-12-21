@@ -597,13 +597,39 @@
 .mliwl-caps-link svg { width: 16px; height: 16px; flex: none; }
 a.mliwl-caps-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 a.mliwl-caps-link { min-height: 24px; }
-/* Topic list linking to each story */
-.mliwl-issue-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-16); }
-.mliwl-issue { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); padding: var(--space-24); border: 1px solid var(--color-border-default); border-radius: var(--radius-ml); background: var(--color-bg-surface); color: var(--color-text-primary); text-decoration: none; transition: border-color .15s ease, box-shadow .15s ease; }
-.mliwl-issue > span { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
-.mliwl-issue > svg { width: 24px; height: 24px; flex: none; transition: transform .15s ease; }
-.mliwl-issue:hover { border-color: var(--color-border-strong); box-shadow: var(--shadow-hover); }
-.mliwl-issue:hover > svg { transform: translateX(4px); }
+/* Topics grouped by theme, each story with its character */
+.mliwl-topics-layout { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: var(--space-72); align-items: start; }
+.mliwl-topics-intro { display: flex; flex-direction: column; gap: var(--space-32); }
+.mliwl-topics-tip { display: flex; flex-direction: column; gap: 10px; padding: var(--space-24); border: 1px solid var(--color-border-default); border-radius: 20px; background: var(--color-bg-surface); }
+.mliwl-topics-tip p { margin: 0; }
+.mliwl-topics-tip-title { font-size: 16px; font-weight: var(--font-weight-extrabold); color: var(--color-text-primary); }
+.mliwl-topic-groups { display: flex; flex-direction: column; gap: var(--space-32); }
+.mliwl-topic-group { display: flex; flex-direction: column; gap: 12px; }
+.mliwl-topic-group-title { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 13px; line-height: 1.4; font-weight: var(--font-weight-extrabold); letter-spacing: .14em; text-transform: uppercase; color: var(--color-text-primary); }
+.mliwl-topic-group-title::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--color-red-600); flex: none; }
+.mliwl-topic-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mliwl-topic { --topic-color: var(--color-text-brand); display: flex; align-items: center; gap: var(--space-16); height: 100%; box-sizing: border-box; padding: 12px var(--space-16); border: 1px solid var(--color-border-default); border-radius: 16px; background: var(--color-bg-surface); color: var(--color-text-primary); text-decoration: none; transition: border-color .15s ease, box-shadow .15s ease; }
+.mliwl-topic:hover { border-color: var(--topic-color); box-shadow: var(--shadow-hover); }
+.mliwl-topic-avatar { flex: none; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; background: var(--topic-color); }
+.mliwl-topic-avatar img { display: block; width: 100%; height: auto; }
+.mliwl-topic-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.mliwl-topic-title { font-size: 16px; line-height: 1.35; font-weight: var(--font-weight-extrabold); }
+.mliwl-topic .mliwl-caps-link { color: var(--topic-color); font-size: 12px; gap: 6px; }
+.mliwl-topic .mliwl-caps-link svg { transition: transform .15s ease; }
+.mliwl-topic:hover .mliwl-caps-link svg { transform: translateX(4px); }
+.mliwl-topic-kyle { --topic-color: var(--color-kyle-700); }
+.mliwl-topic-raquelle { --topic-color: var(--color-raquelle-500); }
+.mliwl-topic-dante { --topic-color: var(--color-dante-500); }
+.mliwl-topic-kaia { --topic-color: var(--color-kaia-700); }
+.mliwl-topic-vince { --topic-color: var(--color-vince-500); }
+.mliwl-topic-danny { --topic-color: var(--color-danny-500); }
+.mliwl-topic-emily { --topic-color: var(--color-emily-500); }
+.mliwl-topic-amie { --topic-color: var(--color-amie-700); }
+@media (max-width: 1023px) {
+	.mliwl-topics-layout { display: flex; flex-direction: column; gap: var(--space-40); }
+	.mliwl-topics-intro { display: contents; }
+	.mliwl-topics-tip { order: 2; }
+}
 /* Why it matters: big numbers, 1-in-7 pictogram and support strip */
 .mliwl-why { background-color: var(--color-bg-inverse); }
 .mliwl-why > .mliwl-inner { gap: var(--space-48); }
@@ -683,7 +709,13 @@ a.mliwl-caps-link { min-height: 24px; }
 	.mliwl-strip > .mliwl-inner { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 767px) {
-	.mliwl-issue-list { grid-template-columns: minmax(0, 1fr); }
+	.mliwl-topic-list { grid-template-columns: minmax(0, 1fr); }
+	.mliwl-topic-groups { gap: 28px; }
+	.mliwl-topic { padding: 12px; gap: 12px; }
+	.mliwl-topic-avatar { width: 48px; height: 48px; }
+	.mliwl-topic-title { font-size: 15px; }
+	.mliwl-topic .mliwl-caps-link { font-size: 11px; }
+	.mliwl-topics-tip { padding: 20px; }
 	.mliwl-link-card { padding: var(--space-24); }
 	.mliwl-producers { grid-template-columns: minmax(0, 1fr); gap: 20px; }
 	.mliwl-belief-list { grid-template-columns: minmax(0, 1fr); }
