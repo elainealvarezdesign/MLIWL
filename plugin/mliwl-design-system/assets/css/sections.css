@@ -630,6 +630,47 @@ a.mliwl-caps-link { min-height: 24px; }
 	.mliwl-topics-intro { display: contents; }
 	.mliwl-topics-tip { order: 2; }
 }
+/* Scientific advisory board: what they check + advisor cards */
+.mliwl-board > .mliwl-inner { gap: var(--space-40); }
+.mliwl-board-checks { display: flex; align-items: center; padding: var(--space-24) 0 var(--space-24) 28px; border: 1px solid var(--color-border-default); border-radius: 20px; background: var(--color-bg-surface); }
+.mliwl-board-checks-title { flex: none; width: 120px; margin: 0; font-size: 13px; line-height: 1.5; font-weight: var(--font-weight-extrabold); letter-spacing: .14em; text-transform: uppercase; color: var(--color-text-primary); }
+.mliwl-board-checks ul { list-style: none; margin: 0; padding: 0; flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mliwl-board-checks li { display: flex; align-items: flex-start; gap: 14px; padding: 0 28px; border-left: 1px solid var(--color-border-default); }
+.mliwl-check-icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--color-red-600); color: var(--color-text-inverse); }
+.mliwl-check-icon svg { width: 20px; height: 20px; }
+.mliwl-check-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mliwl-check-text strong { font-size: 16px; line-height: 1.4; font-weight: var(--font-weight-extrabold); color: var(--color-text-primary); }
+.mliwl-check-text span { font-size: 15px; line-height: 1.5; color: var(--color-text-secondary); }
+.mliwl-advisors { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-24); }
+.mliwl-advisor { --advisor-color: var(--color-kyle-700); display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-border-default); border-radius: 22px; background: var(--color-bg-surface); }
+.mliwl-advisor-head { position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1; background-color: var(--advisor-color); }
+.mliwl-advisor-photo { display: block; width: 78%; height: 78%; object-fit: cover; border-radius: 50%; border: 4px solid var(--color-white); box-sizing: border-box; }
+.mliwl-advisor-field { position: absolute; left: 14px; bottom: 14px; padding: 6px 12px; border-radius: 999px; background: var(--color-bg-surface); color: var(--advisor-color); font-size: 11px; line-height: 1.3; font-weight: var(--font-weight-extrabold); letter-spacing: .08em; text-transform: uppercase; }
+.mliwl-advisor-body { display: flex; flex-direction: column; gap: 6px; flex: 1; padding: 18px 20px 20px; }
+.mliwl-advisor-body p { margin: 0; flex: 1; }
+.mliwl-advisor-name { margin: 0; font-size: 18px; line-height: 1.3; font-weight: var(--font-weight-extrabold); color: var(--color-text-primary); }
+.mliwl-advisor .mliwl-caps-link { margin-top: 6px; color: var(--advisor-color); font-size: 12px; gap: 6px; }
+.mliwl-advisor-amie { --advisor-color: var(--color-amie-700); }
+.mliwl-advisor-dante { --advisor-color: var(--color-dante-500); }
+.mliwl-advisor-raquelle { --advisor-color: var(--color-raquelle-500); }
+@media (max-width: 1023px) {
+	.mliwl-board-checks { flex-direction: column; align-items: stretch; gap: var(--space-16); padding: var(--space-24); }
+	.mliwl-board-checks-title { width: auto; }
+	.mliwl-board-checks ul { grid-template-columns: minmax(0, 1fr); gap: var(--space-16); }
+	.mliwl-board-checks li { padding: 0; border-left: 0; }
+	.mliwl-advisors { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-16); }
+}
+@media (max-width: 767px) {
+	.mliwl-board-checks { padding: 20px; }
+	.mliwl-advisors { gap: 12px; }
+	.mliwl-advisor { border-radius: 18px; }
+	.mliwl-advisor-photo { border-width: 3px; }
+	.mliwl-advisor-field { left: 10px; bottom: 10px; padding: 4px 10px; font-size: 10px; }
+	.mliwl-advisor-body { padding: 12px 12px 14px; }
+	.mliwl-advisor-name { font-size: 14px; }
+	.mliwl-advisor-body p { font-size: 13px; }
+	.mliwl-advisor .mliwl-caps-link { font-size: 11px; }
+}
 /* Why it matters: big numbers, 1-in-7 pictogram and support strip */
 .mliwl-why { background-color: var(--color-bg-inverse); }
 .mliwl-why > .mliwl-inner { gap: var(--space-48); }
