@@ -23,6 +23,8 @@
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-message" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><circle cx="16.5" cy="9" r="2.6"/><path d="M3 19.5c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M14.5 14.2c3.3-.4 6.5 1.6 6.5 5.3"/></g></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7-4.5-7-10a4 4 0 0 1 7-2.6 4 4 0 0 1 7 2.6c0 5.5-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5C6.5 4 9.5 4 12 5.5v14C9.5 18 6.5 18 4 19.5zM20 5.5C17.5 4 14.5 4 12 5.5v14c2.5-1.5 5.5-1.5 8 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3h3l1.5 4-2 1.3a11 11 0 0 0 6.6 6.6l1.3-2 4 1.5v3A2 2 0 0 1 19 20 16 16 0 0 1 4 5a2 2 0 0 1 2.6-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
@@ -136,13 +138,20 @@
 <!-- ========== The idea ========== -->
 <section class="mliwl-band mliwl-bg-muted" aria-labelledby="idea-title">
   <div class="mliwl-inner">
-    <div class="mliwl-section-header">
-      <p class="text-eyebrow mliwl-eyebrow">The idea</p>
-      <h2 id="idea-title" class="text-heading-h2">No one gets through it alone</h2>
-    </div>
-    <div class="mliwl-two-col">
+    <div class="mliwl-idea-head">
+      <div class="mliwl-section-header">
+        <p class="text-eyebrow mliwl-eyebrow">The idea</p>
+        <h2 id="idea-title" class="text-heading-h2">No one gets through it alone</h2>
+      </div>
       <p class="text-body-large">Each character wrestles with thoughts that feel like they’re working against them. Over the course of their story, they learn that support can come from family, friends, or people they least expect — and that sharing a burden makes it lighter.</p>
-      <p class="text-body-large">Life can seem bleak, and negative thoughts are often part of the experience. But no situation is hopeless, everyone deserves love and support, and every life is worth living.</p>
+    </div>
+    <div class="mliwl-beliefs">
+      <p class="text-eyebrow mliwl-beliefs-label" id="beliefs-label">What every story believes</p>
+      <ul class="mliwl-belief-list" aria-labelledby="beliefs-label">
+        <li class="mliwl-belief mliwl-belief-kyle mliwl-zip"><span class="mliwl-belief-icon"><svg aria-hidden="true"><use href="#i-sun"/></svg></span><h3 class="mliwl-belief-title">No situation is hopeless</h3><p class="text-body-small">Even when life seems bleak and negative thoughts take over, things can change.</p></li>
+        <li class="mliwl-belief mliwl-belief-amie mliwl-zip"><span class="mliwl-belief-icon"><svg aria-hidden="true"><use href="#i-people"/></svg></span><h3 class="mliwl-belief-title">Everyone deserves love and support</h3><p class="text-body-small">From family, friends, or people they least expect.</p></li>
+        <li class="mliwl-belief mliwl-belief-red mliwl-zip"><span class="mliwl-belief-icon"><svg aria-hidden="true"><use href="#i-heart"/></svg></span><h3 class="mliwl-belief-title">Every life is worth living</h3><p class="text-body-small">The message behind every story in the series.</p></li>
+      </ul>
     </div>
   </div>
 </section>
